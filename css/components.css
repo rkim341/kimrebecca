@@ -135,6 +135,8 @@
 
 .project-list { display: grid; grid-template-columns: 1fr; } /* one case study per row */
 .project-list .project-card__cover { aspect-ratio: 10 / 3; } /* 60% of the old 2:1 height */
+.project-card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); }
+.project-card__head .tag { flex: none; }
 .project-list .project-card__body { padding-inline: var(--space-20); padding-bottom: var(--space-64); } /* room after each case study */
 /* the first case study fades into the page background at its top edge, slightly blurred */
 .project-list > .project-card:first-child .project-card__cover::after {
