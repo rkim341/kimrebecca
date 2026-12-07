@@ -153,3 +153,8 @@
     --text-base: 16px; --lh-base: 1.5;
   }
 }
+
+/* Phones: more room between case study sections */
+@media (max-width: 720px) {
+  :root { --section-space: 200px; }
+}

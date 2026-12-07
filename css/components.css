@@ -31,18 +31,20 @@
 }
 
 /* Frosted glass: translucent, blurs whatever scrolls behind it */
-.site-nav--overlay,
+.site-nav--overlay::before,
 .site-nav--home::before {
   background: var(--glass-bg);
   -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
 }
+/* The glass reaches 200px ABOVE the bar too, so on a phone nothing scrolling under the status bar shows above it */
+.site-nav--overlay::before { content: ""; position: absolute; inset: -200px 0 0 0; z-index: -1; }
 /* Over a hero image (case studies): fixed to the top, like the home bar once you scroll */
 .site-nav--overlay { position: fixed; inset: 0 0 auto 0; }
 
 /* Home: fixed; landing state = no bar, name hidden, links stacked on the right */
 .site-nav--home { position: fixed; inset: 0 0 auto 0; padding-inline: var(--gutter); } /* same side padding as the page below */
 .site-nav--home::before { /* the frosted bar, faded in for the compact state */
-  content: ""; position: absolute; inset: 0; z-index: -1;
+  content: ""; position: absolute; inset: -200px 0 0 0; z-index: -1;
   opacity: 0; transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .site-nav--home .site-nav__brand {
@@ -241,6 +243,10 @@
 .image-modal__image {
   max-width: min(70vw, 960px); max-height: 70vh; width: auto; height: auto;
   margin: auto; border-radius: var(--radius-md);
+}
+@media (max-width: 720px) { /* phones: fill the screen, not a small box in the middle */
+  .image-modal { padding: var(--space-12); }
+  .image-modal__image { max-width: 100%; max-height: 90vh; max-height: 90dvh; }
 }
 
 

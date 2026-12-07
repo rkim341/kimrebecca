@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>JotDown | Rebecca Kim</title>
+  <link rel="icon" href="../assets/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+
+  <!-- ============ HERO ============ -->
+  <div class="cs-hero">
+    <nav class="site-nav site-nav--overlay" aria-label="Primary">
+      <a class="site-nav__brand" href="../index.html">Rebecca Kim</a>
+      <div class="site-nav__links">
+        <a class="site-nav__link" href="../index.html" aria-current="page">Work</a>
+        <a class="site-nav__link" href="../about.html">About</a>
+      </div>
+    </nav>
+    <div class="cs-hero__image">
+      <img src="../assets/jotdown/jotdown.mock.webp" alt="Jotdown smart notes app on two phones">
+    </div>
+  </div>
+
+  <main class="cs-layout">
+
+    <!-- TOC: sticky, desktop and tablet (hidden on phones) -->
+    <nav class="toc" aria-label="On this page">
+      <a class="toc__back" href="../index.html" aria-label="Back to work">←</a>
+      <a class="toc__link" href="#context">Context</a>
+      <a class="toc__link" href="#solution">Solution</a>
+      <a class="toc__link" href="#research">Research</a>
+      <a class="toc__link" href="#tradeoffs">Tradeoffs</a>
+      <a class="toc__link" href="#impact">Impact</a>
+      <a class="toc__link" href="#reflection">Reflection</a>
+    </nav>
+
+    <!-- Overview -->
+    <header class="cs-header" id="overview">
+      <h1 class="cs-header__title">Lead of Design for 0→1 Development</h1>
+      <p class="cs-header__summary">Leading 4 junior designers and working with ~20 developers on an AI-powered smart notes app with semantic search and category visualization</p>
+
+      <dl class="meta-list">
+        <div>
+          <dt class="meta-list__label">Timeline</dt>
+          <dd class="meta-list__value">4 months</dd>
+          <dd class="meta-list__value meta-list__value--note">Aug ’25 - Dec ’25</dd>
+        </div>
+        <div>
+          <dt class="meta-list__label">Role</dt>
+          <dd class="meta-list__value"><span class="tag tag--lg">Sr UX Designer</span></dd>
+        </div>
+        <div>
+          <dt class="meta-list__label">Team</dt>
+          <dd class="meta-list__value meta-list__tags">
+            <span class="tag tag--lg">1 Sr UX Designer</span>
+            <span class="tag tag--lg">4 Jr UX Designer</span>
+            <span class="tag tag--lg">2 Tech Leads</span>
+            <span class="tag tag--lg">19 Developers</span>
+          </dd>
+        </div>
+      </dl>
+    </header>
+
+    <div class="content">
+
+      <!-- Context -->
+      <section class="section" id="context">
+        <span class="tag section__eyebrow">Context</span>
+        <h2 class="section__title section__title--lg">JotDown is a Georgia Tech iOS Club project where designers and developers build an app together, 0→1.</h2>
+        <p class="section__lead"><span class="tag tag--note">An AI-powered smart notes app with semantic search and category visualization</span></p>
+      </section>
+
+      <!-- Problem -->
+      <section class="section" id="problem">
+        <span class="tag section__eyebrow">Problem</span>
+        <p class="statement">Users don’t struggle to take notes, <strong>they struggle to find them again and make meaning of them</strong>.</p>
+      </section>
+
+      <!-- HMW -->
+      <section class="section">
+        <span class="tag section__eyebrow">HMW</span>
+        <p class="statement statement--solid">How might we support contextualized search and visualization?</p>
+      </section>
+
+      <!-- Solution -->
+      <section class="section" id="solution">
+        <span class="tag section__eyebrow">Solution</span>
+        <h2 class="section__title section__title--lg">Final Features</h2>
+        <div class="section__body section__body--lg device-gallery">
+          <figure class="device">
+            <div class="device__screen"><img src="../assets/jotdown/onboarding1.png" loading="lazy" alt="Onboarding screen"></div>
+            <figcaption><div class="device__label">Onboarding</div><div class="device__desc">Personalize categories</div></figcaption>
+          </figure>
+          <figure class="device">
+            <div class="device__screen"><img src="../assets/jotdown/new.png" loading="lazy" alt="Note jotting screen"></div>
+            <figcaption><div class="device__label">Note Jotting</div><div class="device__desc">Low-friction writing</div></figcaption>
+          </figure>
+          <figure class="device">
+            <div class="device__screen"><img src="../assets/jotdown/search1.png" loading="lazy" alt="Semantic search screen"></div>
+            <figcaption><div class="device__label">AI Semantic Search</div><div class="device__desc">Search by context, not exact words</div></figcaption>
+          </figure>
+          <figure class="device">
+            <div class="device__screen"><img src="../assets/jotdown/category1.png" loading="lazy" alt="Categorization screen"></div>
+            <figcaption><div class="device__label">AI Categorization</div><div class="device__desc">Smart categories you can override</div></figcaption>
+          </figure>
+          <figure class="device">
+            <div class="device__screen"><img src="../assets/jotdown/visual1.png" loading="lazy" alt="Visualization screen"></div>
+            <figcaption><div class="device__label">Visualization</div><div class="device__desc">Organize notes visually</div></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Research -->
+      <section class="section" id="research">
+        <span class="tag section__eyebrow">Research</span>
+        <h2 class="section__title">8 college students interviewed - 7 of 8 have trouble finding past notes</h2>
+        <div class="stat-row">
+          <div class="stat"><div class="stat__value">7/8</div><p class="stat__label">students have trouble finding past notes</p></div>
+          <div class="stat"><div class="stat__value">8</div><p class="stat__label">college students interviewed</p></div>
+        </div>
+        <div class="learning">
+          <h2 class="learning__title">Key insights</h2>
+          <ul class="learning__body learning__list">
+            <li>Users search by context or topic, not exact phrases: “I can’t remember the exact words I wrote.”</li>
+            <li>Visual presentation makes organizing easier: “It’s annoying to manually organize.”</li>
+          </ul>
+        </div>
+        <div class="section__body media media--wide"><img src="../assets/jotdown/jotdown.userflow.png" loading="lazy" alt="Jotdown user flow"></div>
+      </section>
+
+      <!-- Tradeoffs -->
+      <section class="section" id="tradeoffs">
+        <span class="tag section__eyebrow">Tradeoffs</span>
+        <div class="learning">
+          <h2 class="learning__title">Note Jotting design decisions</h2>
+          <ul class="learning__body learning__list">
+            <li>Vertical vs horizontal scroll: users preferred horizontal, which puts taking notes ahead of browsing.</li>
+            <li>Smaller vs larger history: larger notes won, since jotted notes are short.</li>
+            <li>Dark vs light: light with higher contrast was easier to see.</li>
+          </ul>
+        </div>
+        <div class="learning">
+          <h2 class="learning__title">Developer handoff</h2>
+          <p class="learning__body">Each screen was annotated with interactions, padding and color details, and I built a design component system for implementation. Design and engineering kept collaborating until details were final.</p>
+        </div>
+      </section>
+
+      <!-- Impact -->
+      <section class="section" id="impact">
+        <span class="tag section__eyebrow">Impact</span>
+        <p class="statement"><strong>1st Place in Popular App, Crowd Favorite</strong>, voted by attendees at the final demo day.</p>
+      </section>
+
+      <!-- Learnings -->
+      <section class="section" id="reflection">
+        <span class="tag section__eyebrow">Learnings</span>
+        <div class="learning">
+          <h2 class="learning__title">Leading 4 junior designers alongside ~20 developers</h2>
+          <ul class="learning__body learning__list">
+            <li>Leadership and teamwork</li>
+            <li>Designing for AI integration</li>
+            <li>Tradeoffs and iterations</li>
+            <li>Engineering + design</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Other projects -->
+      <section class="section">
+        <span class="tag section__eyebrow">Other Projects</span>
+        <div class="card-grid">
+          <a class="project-card project-card--compact" href="georgia-tech.html">
+            <div class="project-card__cover"><img src="../assets/gatech/gatech.cover-1200.webp" alt="Georgia Tech app" loading="lazy"></div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">0→1 Official Georgia Tech App for 50K+</h3>
+            </div>
+          </a>
+          <a class="project-card project-card--compact" href="chi.html">
+            <div class="project-card__cover"><img src="../assets/chi/chi.hero.webp" alt="Chi, a wooden kimchi stool" loading="lazy"></div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Chi: A Kimchi Stool Created for Safety and Culture</h3>
+            </div>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Rebecca Kim<br>@2026 • All Rights Reserved</p>
+    <img class="site-footer__logo" src="../assets/images/star-logo.png" alt="" width="124" height="128">
+  </footer>
+
+  <script src="../js/toc.js"></script>
+  <script src="../js/footer.js"></script>
+  <script src="../js/cursor.js"></script>
+  <script src="../js/hover-image.js"></script>
+  <script src="../js/carousel.js"></script>
+  <script src="../js/protect-images.js"></script>
+</body>
+</html>
