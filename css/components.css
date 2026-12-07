@@ -52,7 +52,7 @@
   visibility: hidden; transform-origin: 0 0;
 }
 .site-nav--home .site-nav__links {
-  position: absolute; right: var(--gutter); top: var(--space-80); /* level with the top of REBECCA KIM */
+  position: absolute; right: var(--gutter); top: var(--space-24); /* up near the top of the page (desktop) */
   flex-direction: column; align-items: flex-end; gap: var(--space-8);
 }
 /* Compact state = same layout as every other page */
@@ -68,10 +68,13 @@
 /* ---------- Intro (home header) ---------- */
 /* Home uses narrower side padding, matching the nav */
 .page-home { --gutter: clamp(var(--space-20), 4vw, var(--space-40)); }
-.intro { max-width: none; padding-top: var(--space-80); padding-bottom: var(--space-32); } /* full width, so its edges line up with the nav */
+.intro { /* header fills 80% of the screen height, name + bio centered in it */
+  max-width: none; padding-block: var(--space-80); min-height: 80vh; min-height: 80svh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+} /* full width, so its edges line up with the nav */
 .intro__name {
   width: fit-content; transform-origin: 0 0; /* scales from its corner when it flies back from the nav */
-  font-size: var(--text-display); line-height: var(--lh-display);
+  font-size: clamp(40px, 9vw, 128px); line-height: var(--lh-display); /* bigger than the --text-display token: the home header is the hero */
   font-weight: var(--weight-regular); letter-spacing: var(--tracking-tight);
   text-transform: uppercase;
 }
@@ -98,19 +101,12 @@
   background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text;
   pointer-events: none; user-select: none; -webkit-user-select: none;
 }
-/* the bio sits right under the name; roles (Currently / Previously) sit side by side on the right below it */
+/* the bio sits right under the name */
 .intro__bio {
   margin-top: var(--space-16);
-  width: calc(50% - var(--space-12) / 2); /* right edge lines up with the right edge of the left case study (half the row, minus half the 12px column gap) */
-  font-size: var(--text-subtitle); line-height: var(--lh-subtitle);
+  max-width: 900px;
+  font-size: clamp(20px, 2.3vw, 32px); line-height: 1.3;
 }
-.intro__roles {
-  display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--space-20) var(--space-80);
-  margin-top: var(--space-32);
-  font-size: var(--text-xl); line-height: var(--lh-xl);
-}
-.intro__role dt { margin-bottom: var(--space-4); color: var(--text-muted); }
-.intro__role a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: var(--space-4); }
 
 
 /* ---------- Project card (home list + "other projects") ---------- */
@@ -118,12 +114,14 @@
 /* title + description can be highlighted (js/select-links.js stops the click when text was selected) */
 .project-card__body { user-select: text; -webkit-user-select: text; }
 .project-card__cover {
+  position: relative;
   aspect-ratio: 1328 / 368;
   background: var(--bg-placeholder);
   overflow: hidden;
 }
 .project-card__cover img,
 .project-card__cover video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, center); } /* set --focus on a cover to choose which part of the image shows */
+.project-card__cover .project-card__badge { position: absolute; left: var(--space-16); top: var(--space-16); width: 140px; height: auto; object-fit: contain; pointer-events: none; } /* small award badge over a thumbnail */
 .project-card__body { padding: var(--space-12) var(--gutter) var(--space-32); }
 .project-card__title { font-size: var(--text-4xl); line-height: var(--lh-4xl); font-weight: var(--weight-medium); letter-spacing: var(--tracking-snug); }
 .project-card__desc { margin-top: var(--space-4); font-size: var(--text-xl); line-height: var(--lh-xl); }
@@ -136,8 +134,29 @@
 .project-card--compact .project-card__desc { font-size: var(--text-base); color: var(--text-secondary); }
 
 .project-list { display: grid; grid-template-columns: 1fr; } /* one case study per row */
-.project-list .project-card__cover { aspect-ratio: 2 / 1; }
+.project-list .project-card__cover { aspect-ratio: 10 / 3; } /* 60% of the old 2:1 height */
 .project-list .project-card__body { padding-inline: var(--space-20); }
+/* the first case study fades into the page background at its top edge, slightly blurred */
+.project-list > .project-card:first-child .project-card__cover::after {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 5%; pointer-events: none;
+  /* same eased fade into the page color as the case study hero (mirrored: solid at the very top), just the top 5% of the card, with a slight blur */
+  --fade: var(--bg-page);
+  background: linear-gradient(to bottom,
+    color-mix(in srgb, var(--fade) 100%, transparent) 0%,
+    color-mix(in srgb, var(--fade) 97%, transparent) 8%,
+    color-mix(in srgb, var(--fade) 90%, transparent) 17%,
+    color-mix(in srgb, var(--fade) 78%, transparent) 26%,
+    color-mix(in srgb, var(--fade) 65%, transparent) 34%,
+    color-mix(in srgb, var(--fade) 50%, transparent) 42%,
+    color-mix(in srgb, var(--fade) 35%, transparent) 51%,
+    color-mix(in srgb, var(--fade) 22%, transparent) 59%,
+    color-mix(in srgb, var(--fade) 10%, transparent) 68%,
+    color-mix(in srgb, var(--fade) 3%, transparent) 76%,
+    color-mix(in srgb, var(--fade) 0%, transparent) 85%,
+    color-mix(in srgb, var(--fade) 0%, transparent) 100%);
+  -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent); mask-image: linear-gradient(to bottom, #000 40%, transparent);
+}
 
 /* ---------- Tag / label ---------- */
 .tag {
@@ -250,6 +269,38 @@
 }
 
 
+/* ---------- Feature detail (Note Jotting etc.): two detail cards on the left, phone on the right ---------- */
+.feature { margin-top: var(--space-24); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30%); gap: var(--space-32); align-items: start; }
+.feature__details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); }
+.feature__cover { aspect-ratio: 1312 / 944; border-radius: 2.3% / 3.2%; overflow: hidden; background: var(--bg-placeholder); } /* ≈ the detail images' own rounded corners (same ~30px radius at any width) */
+.feature__cover:has(img) { background: none; }
+.section__eyebrow + .feature-title { margin-top: calc(var(--space-20) - var(--space-16)); } /* 20px from the eyebrow tag to the first feature title */
+.feature__cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.feature__label { margin-top: var(--space-12); font-size: var(--text-lg); line-height: var(--lh-lg); font-weight: var(--weight-medium); }
+.feature__desc { margin-top: var(--space-4); color: var(--text-secondary); font-size: var(--text-base); line-height: 1.3; }
+.feature__phone img, .feature__phone video { display: block; width: 100%; height: auto; } /* swap the img for <video autoplay muted loop playsinline> when a screen recording is ready */
+.feature__phone video { aspect-ratio: 9 / 16; object-fit: cover; mix-blend-mode: multiply; } /* the recording is 16:9 with the phone in the middle: crop to the phone, and let its white background blend into the page */
+.feature--wide { grid-template-columns: 1fr; } /* no video: the detail cards use the full case study width */
+.feature + .feature { margin-top: var(--space-64); }
+.feature-title { margin-top: var(--space-48); font-size: var(--text-3xl); line-height: var(--lh-3xl); font-weight: var(--weight-medium); letter-spacing: var(--tracking-snug); }
+
+/* Chi process: two photos side by side (8px apart); more room after an image, tighter between its title and description */
+.media-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
+.learning .media + .learning__title, .learning .media-pair + .learning__title { margin-top: var(--space-24); }
+.learning .learning__title + .learning__body { margin-top: var(--space-4); }
+
+/* Research quotes */
+.quote-grid { margin-top: var(--space-24); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-12); }
+.quote { margin: 0; padding: var(--space-24); border-radius: var(--radius-md); background: var(--bg-surface); font-size: var(--text-2xl); line-height: var(--lh-2xl); }
+.quote-insights { margin-top: var(--space-16); display: flex; flex-wrap: wrap; gap: var(--space-8); }
+@media (max-width: 720px) {
+  .feature { grid-template-columns: 1fr; }
+  .feature__details { grid-template-columns: 1fr; }
+  .feature__phone { max-width: 260px; }
+  .quote-grid { grid-template-columns: 1fr; }
+}
+
+
 /* ---------- Case study layout: sticky TOC + reading column ---------- */
 .cs-layout {
   display: grid;
@@ -298,21 +349,14 @@
 /* Home, under 1024px: no room for the stacked links beside the name, so they sit in a row at the top.
    The home text steps down too, to fit the narrower columns (phones use the same sizes). */
 @media (max-width: 1023px) {
-  .intro__bio { font-size: var(--text-2xl); line-height: var(--lh-2xl); }       /* 20px */
-  .intro__roles { font-size: var(--text-lg); line-height: var(--lh-lg); }       /* 16px */
+  .intro { min-height: 0; padding-bottom: var(--space-32); } /* tablets + phones: the header just hugs its content + padding (desktop is 80% of the screen); case studies sit closer */
   .project-card__title { font-size: var(--text-2xl); line-height: var(--lh-2xl); } /* 20px */
   .project-card__desc { font-size: var(--text-lg); line-height: var(--lh-lg); }    /* 16px */
   .site-nav--home .site-nav__links { position: static; flex-direction: row; align-items: center; margin-left: auto; gap: clamp(var(--space-32), 5.6vw, var(--space-80)); } /* same gap as the scrolled bar, so nothing shifts */
 }
-/* Home, tablets (721–1023px, two case studies per row): the header has 20px side padding,
-   and Currently / Previously sit over the right-hand case study: Currently starts at its
-   left edge, Previously ends at the page's right padding */
+/* Home, tablets (721–1023px): the header has 20px side padding */
 @media (min-width: 721px) and (max-width: 1023px) {
   .page-home .intro, .page-home .site-nav--home { --gutter: var(--space-20); }
-  .intro__roles {
-    display: flex; justify-content: space-between; gap: var(--space-12); /* Previously ends at the right padding */
-    padding-left: calc(50% + var(--space-12) / 2); /* = the right case study's left edge */
-  }
 }
 /* Phone: the reading column uses the full width */
 @media (max-width: 720px) {
@@ -552,12 +596,11 @@
   .meta-list, .stat-row { grid-template-columns: 1fr; }
   .solution, .compare, .split { grid-template-columns: 1fr; }
   .card-grid { --cols: 1; }
-  .intro__roles { justify-content: flex-start; gap: var(--space-16) var(--space-48); }
   .intro__bio { width: auto; }
   .team-photos { grid-template-columns: 1fr; grid-template-rows: none; aspect-ratio: auto; }
   .team-photos > .media { aspect-ratio: 3 / 2; }
   .team-photos > .media:first-child { grid-row: auto; }
-  .project-list .project-card__cover { aspect-ratio: 4 / 3; }
+  .project-list .project-card__cover { aspect-ratio: 20 / 9; } /* 60% of the old 4:3 height */
   .project-card__title { font-size: var(--text-2xl); line-height: var(--lh-2xl); }
   .project-card__desc { font-size: var(--text-lg); line-height: var(--lh-lg); }
   .problem { padding: var(--space-12); gap: var(--space-40); }
@@ -575,8 +618,9 @@
 
 /* ---------- About page ---------- */
 /* Nav that stays on top while scrolling, frosted like the others */
-.site-nav--sticky {
-  position: sticky; top: 0;
+.site-nav--sticky { position: sticky; top: 0; }
+.site-nav--sticky::before { /* the glass reaches 200px above the bar too, so nothing scrolling under the iPhone status bar shows above it */
+  content: ""; position: absolute; inset: -200px 0 0 0; z-index: -1;
   background: var(--glass-bg);
   -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
 }
@@ -631,7 +675,7 @@
   position: fixed; top: 0; left: 0; z-index: 100;
   width: var(--cursor-w); height: var(--cursor-h);
   margin: calc(var(--cursor-h) / -2) 0 0 calc(var(--cursor-w) / -2); /* center on the pointer */
-  border-radius: 50%;
+  border-radius: 999px; overflow: hidden; /* 999px = a circle at dot size, and a pill when it grows */
   background: var(--color-pink-300);
   pointer-events: none; display: none;
   /* changing shape (dot, small dot, text bar) eases out; position (transform) follows the pointer instantly */
@@ -642,6 +686,20 @@
 .cursor.is-visible { display: block; }
 .cursor.is-action { --cursor-w: 8px; --cursor-h: 8px; }           /* over something clickable or with a hover action */
 .cursor.is-text   { --cursor-w: 4px; --cursor-h: var(--cursor-text-h, 16px); border-radius: 0; } /* over text: as tall as the text's capital letters (set in js) */
+/* over REBECCA KIM or near the header star: the dot grows to the right into a "drag the star!" pill, same pink as the dot.
+   The pointer stays at the pill's left edge; the text is revealed as it grows (clipped by the cursor's overflow: hidden). */
+.cursor::after {
+  content: "drag the star!"; display: block; padding: 2px 6px; white-space: nowrap;
+  font-size: 16px; line-height: 20px; color: #fff;
+  opacity: 0; /* only shown in the pill state */
+}
+.cursor.is-drag-star {
+  /* the pill hugs its text: 2px above and below, 6px on the sides (--pill-w is measured from the text in js/cursor.js) */
+  --cursor-w: var(--pill-w, 112px); --cursor-h: 24px;
+  margin-left: 0; /* the pointer is the very left of the pill */
+  transition-duration: 0.5s; /* a long ease-out, so it settles softly */
+}
+.cursor.is-drag-star::after { opacity: 1; transition: opacity 0.2s ease-out 0.05s; }
 
 
 /* ---------- Paper texture ----------

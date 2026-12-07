@@ -212,6 +212,7 @@
       if (l.y < b.h) l.resting = false;
       render(l);
     });
+    anchorRight();
     startLoop();
   });
 
@@ -220,9 +221,17 @@
     var r = footer.getBoundingClientRect(), s = source.getBoundingClientRect();
     return { x: s.left + s.width / 2 - r.left, y: s.top + s.height / 2 - r.top };
   }
+  // the first logo lives at the footer's right edge (same inset as the footer text on the left) until someone moves it
+  function rightX() { return footer.clientWidth - (parseFloat(getComputedStyle(footer).paddingRight) || 0) - SIZE; }
   var c = startPoint();
   source.remove();
-  var first = make(c.x, c.y);
+  var first = make(rightX() + SIZE / 2, c.y);
+  function anchorRight() {
+    if (first.moved || first.dragging) return;
+    first.x = Math.max(bounds().l, rightX());
+    render(first);
+  }
+  window.addEventListener("load", anchorRight);
 
   // "drag me!" hint after 2s in the footer, until the logo is first grabbed
   var hint = document.createElement("div");

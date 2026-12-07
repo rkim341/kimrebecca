@@ -37,14 +37,15 @@
       <a class="toc__link" href="#solution">Solution</a>
       <a class="toc__link" href="#research">Research</a>
       <a class="toc__link" href="#tradeoffs">Tradeoffs</a>
+      <a class="toc__link" href="#features">Features</a>
       <a class="toc__link" href="#impact">Impact</a>
       <a class="toc__link" href="#reflection">Reflection</a>
     </nav>
 
     <!-- Overview -->
     <header class="cs-header" id="overview">
-      <h1 class="cs-header__title">Lead of Design for 0→1 Development</h1>
-      <p class="cs-header__summary">Leading 4 junior designers and working with ~20 developers on an AI-powered smart notes app with semantic search and category visualization</p>
+      <h1 class="cs-header__title">Jotdown</h1>
+      <p class="cs-header__summary">AI-powered smart notes app with semantic search and category visualization</p>
 
       <dl class="meta-list">
         <div>
@@ -74,7 +75,6 @@
       <section class="section" id="context">
         <span class="tag section__eyebrow">Context</span>
         <h2 class="section__title section__title--lg">JotDown is a Georgia Tech iOS Club project where designers and developers build an app together, 0→1.</h2>
-        <p class="section__lead"><span class="tag tag--note">An AI-powered smart notes app with semantic search and category visualization</span></p>
       </section>
 
       <!-- Problem -->
@@ -86,7 +86,7 @@
       <!-- HMW -->
       <section class="section">
         <span class="tag section__eyebrow">HMW</span>
-        <p class="statement statement--solid">How might we support contextualized search and visualization?</p>
+        <p class="statement statement--solid">How can we support contextualized search and visualization?</p>
       </section>
 
       <!-- Solution -->
@@ -96,23 +96,23 @@
         <div class="section__body section__body--lg device-gallery">
           <figure class="device">
             <div class="device__screen"><img src="../assets/jotdown/onboarding1.png" loading="lazy" alt="Onboarding screen"></div>
-            <figcaption><div class="device__label">Onboarding</div><div class="device__desc">Personalize categories</div></figcaption>
+            <figcaption><div class="device__label">Onboarding</div><div class="device__desc">Understand the user to personalize categories</div></figcaption>
           </figure>
           <figure class="device">
-            <div class="device__screen"><img src="../assets/jotdown/new.png" loading="lazy" alt="Note jotting screen"></div>
-            <figcaption><div class="device__label">Note Jotting</div><div class="device__desc">Low-friction writing</div></figcaption>
+            <div class="device__screen"><img src="../assets/jotdown/home1.png" loading="lazy" alt="Note jotting home screen"></div>
+            <figcaption><div class="device__label">Note Jotting</div><div class="device__desc">Easily write notes with little friction</div></figcaption>
           </figure>
           <figure class="device">
             <div class="device__screen"><img src="../assets/jotdown/search1.png" loading="lazy" alt="Semantic search screen"></div>
-            <figcaption><div class="device__label">AI Semantic Search</div><div class="device__desc">Search by context, not exact words</div></figcaption>
+            <figcaption><div class="device__label">AI Semantic Search</div><div class="device__desc">Search with context, powered by AI</div></figcaption>
           </figure>
           <figure class="device">
             <div class="device__screen"><img src="../assets/jotdown/category1.png" loading="lazy" alt="Categorization screen"></div>
-            <figcaption><div class="device__label">AI Categorization</div><div class="device__desc">Smart categories you can override</div></figcaption>
+            <figcaption><div class="device__label">AI Categorization</div><div class="device__desc">Smart categories make past notes easier to look at</div></figcaption>
           </figure>
           <figure class="device">
             <div class="device__screen"><img src="../assets/jotdown/visual1.png" loading="lazy" alt="Visualization screen"></div>
-            <figcaption><div class="device__label">Visualization</div><div class="device__desc">Organize notes visually</div></figcaption>
+            <figcaption><div class="device__label">Visualization</div><div class="device__desc">See your notes organized and mapped with your thinking</div></figcaption>
           </figure>
         </div>
       </section>
@@ -120,55 +120,119 @@
       <!-- Research -->
       <section class="section" id="research">
         <span class="tag section__eyebrow">Research</span>
-        <h2 class="section__title">8 college students interviewed - 7 of 8 have trouble finding past notes</h2>
-        <div class="stat-row">
-          <div class="stat"><div class="stat__value">7/8</div><p class="stat__label">students have trouble finding past notes</p></div>
-          <div class="stat"><div class="stat__value">8</div><p class="stat__label">college students interviewed</p></div>
+        <h2 class="section__title">7 of 8 students have trouble finding past notes</h2>
+        <p class="section__lead"><span class="tag tag--note">8 college students in the US interviewed</span></p>
+        <div class="quote-grid">
+          <blockquote class="quote">“I can’t remember the exact words I wrote”</blockquote>
+          <blockquote class="quote">“I have notes in Notion, notes app, Google Docs, and even in Messages.”</blockquote>
+          <blockquote class="quote">“It’d be nice to see my notes being organized or mapped out with my thinking”</blockquote>
+          <blockquote class="quote">“It’s annoying to manually organize”</blockquote>
         </div>
-        <div class="learning">
-          <h2 class="learning__title">Key insights</h2>
-          <ul class="learning__body learning__list">
-            <li>Users search by context or topic, not exact phrases: “I can’t remember the exact words I wrote.”</li>
-            <li>Visual presentation makes organizing easier: “It’s annoying to manually organize.”</li>
-          </ul>
-        </div>
-        <div class="section__body media media--wide"><img src="../assets/jotdown/jotdown.userflow.png" loading="lazy" alt="Jotdown user flow"></div>
       </section>
 
       <!-- Tradeoffs -->
       <section class="section" id="tradeoffs">
         <span class="tag section__eyebrow">Tradeoffs</span>
         <div class="learning">
-          <h2 class="learning__title">Note Jotting design decisions</h2>
-          <ul class="learning__body learning__list">
-            <li>Vertical vs horizontal scroll: users preferred horizontal, which puts taking notes ahead of browsing.</li>
-            <li>Smaller vs larger history: larger notes won, since jotted notes are short.</li>
-            <li>Dark vs light: light with higher contrast was easier to see.</li>
-          </ul>
+          <h2 class="learning__title">Vertical vs horizontal scroll?</h2>
+          <p class="learning__body">In a user test, users preferred the horizontal scroll as it emphasized the purpose of this screen: to take notes, not browse past ones.</p>
         </div>
         <div class="learning">
-          <h2 class="learning__title">Developer handoff</h2>
-          <p class="learning__body">Each screen was annotated with interactions, padding and color details, and I built a design component system for implementation. Design and engineering kept collaborating until details were final.</p>
+          <h2 class="learning__title">Smaller vs larger history?</h2>
+          <p class="learning__body">Larger notes were preferred because notes that are “jotted down” tend to be short, so they can be in large text.</p>
+        </div>
+        <div class="learning">
+          <h2 class="learning__title">Darker vs light with higher contrast?</h2>
+          <p class="learning__body">Users preferred light with higher contrast due to better visibility.</p>
+        </div>
+      </section>
+
+      <!-- Feature details -->
+      <section class="section" id="features">
+        <span class="tag section__eyebrow">Features</span>
+        <h3 class="feature-title">Note Jotting</h3>
+        <div class="feature">
+          <div class="feature__details">
+            <figure>
+              <div class="feature__cover"><img src="../assets/jotdown/date.png" loading="lazy" alt="Date Tracking"></div>
+              <div class="feature__label">Date Tracking</div>
+              <div class="feature__desc">Users can see the date it was written change as they scroll</div>
+            </figure>
+            <figure>
+              <div class="feature__cover"><img src="../assets/jotdown/new.png" loading="lazy" alt="Slide for a New Note"></div>
+              <div class="feature__label">Slide for a New Note</div>
+              <div class="feature__desc">Interaction detail: Slide to easily add a new note after writing one</div>
+            </figure>
+          </div>
+          <div class="feature__phone"><video src="../assets/jotdown/jotdown.writing.mp4" autoplay muted loop playsinline aria-label="Writing a note in Jotdown"></video></div>
+        </div>
+        <h3 class="feature-title">AI Semantic Search</h3>
+        <div class="feature feature--wide">
+          <div class="feature__details">
+            <figure>
+              <div class="feature__cover"><img src="../assets/jotdown/suggest.png" loading="lazy" alt="Suggested Searches"></div>
+              <div class="feature__label">Suggested Searches</div>
+              <div class="feature__desc">Personalized suggestions based on onboarding + AI + patterns</div>
+            </figure>
+            <figure>
+              <div class="feature__cover"><img src="../assets/jotdown/highlight2.png" loading="lazy" alt="Semantic Search"></div>
+              <div class="feature__label">Semantic Search</div>
+              <div class="feature__desc">Context based search made possible with AI</div>
+            </figure>
+          </div>
+        </div>
+        <h3 class="feature-title">AI Categorization</h3>
+        <div class="feature feature--wide">
+          <div class="feature__details">
+            <figure>
+              <div class="feature__cover"><img src="../assets/jotdown/category.png" loading="lazy" alt="Automatic Categorization"></div>
+              <div class="feature__label">Automatic Categorization</div>
+              <div class="feature__desc">AI categorizes notes based on questions filled in onboarding</div>
+            </figure>
+            <figure>
+              <div class="feature__cover"><img src="../assets/jotdown/move.png" loading="lazy" alt="Move Folders"></div>
+              <div class="feature__label">Move Folders</div>
+              <div class="feature__desc">Taking into account AI’s possibility of mistakes, users can override manually</div>
+            </figure>
+          </div>
+        </div>
+        <h3 class="feature-title">Visualization</h3>
+        <div class="feature feature--wide">
+          <div class="feature__details">
+            <figure>
+              <div class="feature__cover"><img src="../assets/jotdown/screenshot.png" loading="lazy" alt="Screenshot Sharing"></div>
+              <div class="feature__label">Screenshot Sharing</div>
+              <div class="feature__desc">Notes are color coded by AI category, select two notes to create a screenshot</div>
+            </figure>
+            <figure>
+              <div class="feature__cover"><img src="../assets/jotdown/path.png" loading="lazy" alt="Multiple Entry Points"></div>
+              <div class="feature__label">Multiple Entry Points</div>
+              <div class="feature__desc">To increase retention of the visualization feature</div>
+            </figure>
+          </div>
         </div>
       </section>
 
       <!-- Impact -->
       <section class="section" id="impact">
         <span class="tag section__eyebrow">Impact</span>
-        <p class="statement"><strong>1st Place in Popular App, Crowd Favorite</strong>, voted by attendees at the final demo day.</p>
+        <p class="statement"><strong>1st Place in Popular App, Crowd Favorite</strong>, voted at the final demo day</p>
       </section>
 
       <!-- Learnings -->
       <section class="section" id="reflection">
         <span class="tag section__eyebrow">Learnings</span>
         <div class="learning">
-          <h2 class="learning__title">Leading 4 junior designers alongside ~20 developers</h2>
-          <ul class="learning__body learning__list">
-            <li>Leadership and teamwork</li>
-            <li>Designing for AI integration</li>
-            <li>Tradeoffs and iterations</li>
-            <li>Engineering + design</li>
-          </ul>
+          <h2 class="learning__title">Leadership</h2>
+          <p class="learning__body">I learned how to lead four junior designers from creating a roadmap, mentoring design processes, and leading their collaboration with developers.</p>
+        </div>
+        <div class="learning">
+          <h2 class="learning__title">Collaboration</h2>
+          <p class="learning__body">I collaborated closely with developers, technical team members, where instead of a single developer handoff at the end, it was a tightly braided process throughout.</p>
+        </div>
+        <div class="learning">
+          <h2 class="learning__title">Technical</h2>
+          <p class="learning__body">Working with developers allowed me to better understand the latest technological capabilities and how engineering works with design.</p>
         </div>
       </section>
 
@@ -179,7 +243,7 @@
           <a class="project-card project-card--compact" href="georgia-tech.html">
             <div class="project-card__cover"><img src="../assets/gatech/gatech.cover-1200.webp" alt="Georgia Tech app" loading="lazy"></div>
             <div class="project-card__body">
-              <h3 class="project-card__title">0→1 Official Georgia Tech App for 50K+</h3>
+              <h3 class="project-card__title">Official Georgia Tech App</h3>
             </div>
           </a>
           <a class="project-card project-card--compact" href="chi.html">
