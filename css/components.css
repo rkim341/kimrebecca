@@ -12,7 +12,9 @@
    once you start scrolling: the name moves into the bar and the links line up in a row. */
 .site-nav {
   position: relative; z-index: 10;
-  height: var(--nav-height);
+  /* iPhone: the bar reaches up under the status bar/notch (needs viewport-fit=cover) so page text can't show above it */
+  height: calc(var(--nav-height) + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
   display: flex; align-items: center;
   padding-inline: var(--nav-gutter); /* same side padding as the home nav at every size */
   font-size: var(--text-lg);
@@ -44,7 +46,7 @@
   opacity: 0; transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .site-nav--home .site-nav__brand {
-  position: absolute; left: var(--gutter); top: calc(50% - 0.5em); line-height: 1;
+  position: absolute; left: var(--gutter); top: calc(50% + env(safe-area-inset-top, 0px) / 2 - 0.5em); line-height: 1;
   visibility: hidden; transform-origin: 0 0;
 }
 .site-nav--home .site-nav__links {
