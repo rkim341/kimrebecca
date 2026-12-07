@@ -130,12 +130,12 @@
 /* Compact variant: grid cards (e.g. "Other Projects") */
 .project-card--compact .project-card__cover { aspect-ratio: 535 / 191; border-radius: var(--radius-md); }
 .project-card--compact .project-card__body { padding: var(--space-8) 0 0; }
-.project-card--compact .project-card__title { font-size: var(--text-lg); line-height: var(--lh-lg); letter-spacing: 0; }
+.project-card--compact .project-card__title { font-size: var(--text-lg); line-height: var(--lh-lg); letter-spacing: 0;  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* "Title: description" on one line, then … */
 .project-card--compact .project-card__desc { font-size: var(--text-base); color: var(--text-secondary); }
 
 .project-list { display: grid; grid-template-columns: 1fr; } /* one case study per row */
 .project-list .project-card__cover { aspect-ratio: 10 / 3; } /* 60% of the old 2:1 height */
-.project-list .project-card__body { padding-inline: var(--space-20); }
+.project-list .project-card__body { padding-inline: var(--space-20); padding-bottom: var(--space-64); } /* room after each case study */
 /* the first case study fades into the page background at its top edge, slightly blurred */
 .project-list > .project-card:first-child .project-card__cover::after {
   content: ""; position: absolute; inset: 0 0 auto 0; height: 5%; pointer-events: none;
@@ -410,6 +410,7 @@
             mask-image: linear-gradient(to right, transparent, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent);
   }
   .device-gallery::-webkit-scrollbar { display: none; }
+  .device-gallery.is-dragging { scroll-snap-type: none; user-select: none; }
   .device { flex: 0 0 calc((100% - (var(--visible) - 1) * var(--space-12)) / var(--visible)); scroll-snap-align: start; }
 }
 @media (max-width: 720px) {
@@ -740,4 +741,30 @@ body::after {
 ::view-transition-group(*) { animation-duration: 0.4s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
+}
+
+
+/* ---------- App icons easing out of the text (js/apps-burst.js) ---------- */
+.apps-trigger { cursor: default; }
+.has-apps { position: relative; }
+.apps-burst {
+  position: absolute; z-index: 2;
+  left: 0; top: 0;
+  width: 209px; height: 125px;
+  transform: scale(0.7); transform-origin: 0 100%;
+  pointer-events: none;
+}
+.apps-burst.is-open { pointer-events: auto; }
+.apps-burst img {
+  position: absolute; height: auto;
+  opacity: 0; transform: translate(var(--tx, 0), var(--ty, 0)) scale(0.15);
+  transition: transform 0.2s ease-in, opacity 0.15s ease-in;
+  user-select: none; -webkit-user-drag: none;
+}
+.apps-burst.is-open img {
+  opacity: 1; transform: none;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms), opacity 0.15s ease-out var(--d, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .apps-burst img, .apps-burst.is-open img { transform: none; transition: opacity 0.2s; }
 }

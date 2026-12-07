@@ -15,6 +15,30 @@
     row.addEventListener("scroll", function () { fades(row); }, { passive: true });
     fades(row);
   });
+  // Mouse: click and drag to scroll (touch and trackpads already scroll natively)
+  rows.forEach(function (row) {
+    var down = false, startX = 0, startLeft = 0, moved = false;
+    row.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      down = true; moved = false; startX = e.clientX; startLeft = row.scrollLeft;
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!down) return;
+      var dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) < 4) return;
+      moved = true;
+      row.classList.add("is-dragging");
+      row.scrollLeft = startLeft - dx;
+    });
+    function end() {
+      if (!down) return;
+      down = false;
+      row.classList.remove("is-dragging");
+    }
+    window.addEventListener("pointerup", end);
+    window.addEventListener("pointercancel", end);
+    row.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  });
   function all() { rows.forEach(fades); }
   window.addEventListener("resize", all);
   window.addEventListener("load", all);
