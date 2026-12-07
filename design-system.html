@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design System | Rebecca Kim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    /* Page-only styles for the documentation itself */
+    .ds-block { padding-block: var(--space-32); border-top: 1px solid var(--border-subtle); }
+    .ds-block > h2 { margin-bottom: var(--space-4); }
+    .ds-block > .ds-note { margin-bottom: var(--space-16); }
+    .ds-note { font-size: var(--text-sm); color: var(--text-secondary); }
+    .ds-note code, .ds-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: var(--bg-tag); padding: 2px 4px; border-radius: 4px; color: var(--text-tag); }
+    .ds-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-8); }
+    .ds-swatch { background: var(--bg-surface-alt); border-radius: var(--radius-md); overflow: hidden; font-size: var(--text-xs); }
+    .ds-swatch__chip { height: 64px; border-bottom: 1px solid var(--border-subtle); }
+    .ds-swatch__meta { padding: var(--space-4) var(--space-8); }
+    .ds-type-row { display: grid; grid-template-columns: 180px 1fr; gap: var(--space-16); align-items: baseline; padding-block: var(--space-8); border-bottom: 1px solid var(--border-subtle); }
+    .ds-spaces { display: flex; flex-direction: column; gap: var(--space-4); }
+    .ds-space { display: flex; align-items: center; gap: var(--space-12); font-size: var(--text-xs); }
+    .ds-space__bar { height: 12px; background: var(--text-primary); border-radius: 2px; }
+    .ds-row { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; }
+    .ds-specimen { background: var(--bg-surface-alt); border-radius: var(--radius-lg); padding: var(--space-16); }
+    .ds-specimen--page { background: var(--bg-page); outline: 1px dashed var(--color-gray-400); }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav" aria-label="Primary">
+    <a class="site-nav__brand" href="index.html">Rebecca Kim</a>
+    <div class="site-nav__links">
+      <a class="site-nav__link" href="index.html">Work</a>
+      <a class="site-nav__link" href="#">About</a>
+    </div>
+  </nav>
+
+  <main class="container" style="max-width:1100px">
+    <header class="cs-header">
+      <h1 class="cs-header__title">Design System</h1>
+      <p class="cs-header__summary">Tokens live in <code class="ds-code">css/tokens.css</code>, components in <code class="ds-code">css/components.css</code>. Pages only compose these classes — no one-off values.</p>
+    </header>
+
+    <!-- ============ COLOR ============ -->
+    <section class="ds-block">
+      <h2 class="t-2xl">Color</h2>
+      <p class="ds-note">Components use semantic tokens (<code>--bg-*</code>, <code>--text-*</code>) which point at the raw palette.</p>
+      <div class="ds-swatches">
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--bg-page)"></div><div class="ds-swatch__meta"><b>--bg-page</b><br>#F4F5F7</div></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--bg-surface)"></div><div class="ds-swatch__meta"><b>--bg-surface</b><br>#FBFBFC</div></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--bg-inset)"></div><div class="ds-swatch__meta"><b>--bg-inset</b><br>#EDF0F4</div></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--bg-surface-alt)"></div><div class="ds-swatch__meta"><b>--bg-surface-alt</b><br>#FFFFFF</div></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--bg-placeholder)"></div><div class="ds-swatch__meta"><b>--bg-placeholder</b><br>#DFE2EA</div></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--bg-tag)"></div><div class="ds-swatch__meta"><b>--bg-tag</b><br>#E3E5EA</div></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--text-primary)"></div><div class="ds-swatch__meta"><b>--text-primary</b><br>#161616</div></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--text-secondary)"></div><div class="ds-swatch__meta"><b>--text-secondary</b><br>#667085</div></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--text-muted)"></div><div class="ds-swatch__meta"><b>--text-muted</b><br>#A9ADB6</div></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--color-pink-300)"></div><div class="ds-swatch__meta"><b>--color-pink-300</b><br>#FF7DB8 · cursor</div></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--color-pink-700)"></div><div class="ds-swatch__meta"><b>--color-pink-700</b><br>#993B65 · selected text</div></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--color-pink-600)"></div><div class="ds-swatch__meta"><b>--color-pink-600</b><br>#C8195A · alerts</div></div>
+        <div class="ds-swatch"><div class="ds-swatch__chip" style="background:var(--color-green-500)"></div><div class="ds-swatch__meta"><b>--color-green-500</b><br>#22A53A · status</div></div>
+      </div>
+    </section>
+
+    <!-- ============ TYPE ============ -->
+    <section class="ds-block">
+      <h2 class="t-2xl">Typography</h2>
+      <p class="ds-note">One family: Geist (400 / 500). Change <code>--font-sans</code> to swap it everywhere.</p>
+      <div class="ds-type-row"><span class="ds-note">.t-5xl · 30/1.2 · 500</span><span class="t-5xl">0→1 Official Georgia Tech App</span></div>
+      <div class="ds-type-row"><span class="ds-note">.t-4xl · 25/1.25 · 500</span><span class="t-4xl">Georgia Tech doesn’t have one official app</span></div>
+      <div class="ds-type-row"><span class="ds-note">.t-3xl · 22/1.3 · 500</span><span class="t-3xl">Design Decisions</span></div>
+      <div class="ds-type-row"><span class="ds-note">.t-2xl · 20/1.3 · 500</span><span class="t-2xl">Too much information</span></div>
+      <div class="ds-type-row"><span class="ds-note">.t-xl · 18/1.3 · 500</span><span class="t-xl">Generative Media Experience</span></div>
+      <div class="ds-type-row"><span class="ds-note">.t-lg · 16/1.35 · 500</span><span class="t-lg">Predictive Idle time &amp; Capacity</span></div>
+      <div class="ds-type-row"><span class="ds-note">.t-md · 14/1.45</span><span class="t-md">Room Reservations</span></div>
+      <div class="ds-type-row"><span class="ds-note">.t-base · 14/1.45</span><span class="t-base">We created our own model to predictively track API times</span></div>
+      <div class="ds-type-row"><span class="ds-note">.t-sm · 14/1.45</span><span class="t-sm">Supporting description and labels</span></div>
+      <div class="ds-type-row"><span class="ds-note">.t-xs · 12/1.4</span><span class="t-xs t-muted">Captions, meta labels, TOC</span></div>
+    </section>
+
+    <!-- ============ SPACING ============ -->
+    <section class="ds-block">
+      <h2 class="t-2xl">Spacing &amp; radius</h2>
+      <p class="ds-note">Every space is a multiple of 4px (2px only for tiny gaps). Tokens are named by their pixel value. Radius: xs 4 (stats) · sm 6 (tags) · md 8 (media, problem blocks) · lg 12 (callouts) · xl 16 (list rows). Sections sit up to 248px apart (<code>--section-space</code>).</p>
+      <div class="ds-spaces">
+        <div class="ds-space"><span class="ds-space__bar" style="width:var(--space-2)"></span>--space-2 · 2</div>
+        <div class="ds-space"><span class="ds-space__bar" style="width:var(--space-4)"></span>--space-4 · 4</div>
+        <div class="ds-space"><span class="ds-space__bar" style="width:var(--space-8)"></span>--space-8 · 8</div>
+        <div class="ds-space"><span class="ds-space__bar" style="width:var(--space-12)"></span>--space-12 · 12</div>
+        <div class="ds-space"><span class="ds-space__bar" style="width:var(--space-16)"></span>--space-16 · 16</div>
+        <div class="ds-space"><span class="ds-space__bar" style="width:var(--space-20)"></span>--space-20 · 20</div>
+        <div class="ds-space"><span class="ds-space__bar" style="width:var(--space-24)"></span>--space-24 · 24</div>
+        <div class="ds-space"><span class="ds-space__bar" style="width:var(--space-32)"></span>--space-32 · 32</div>
+        <div class="ds-space"><span class="ds-space__bar" style="width:var(--space-40)"></span>--space-40 · 40</div>
+        <div class="ds-space"><span class="ds-space__bar" style="width:var(--space-48)"></span>--space-48 · 48</div>
+        <div class="ds-space"><span class="ds-space__bar" style="width:var(--space-64)"></span>--space-64 · 64</div>
+        <div class="ds-space"><span class="ds-space__bar" style="width:var(--space-80)"></span>--space-80 · 80</div>
+        <div class="ds-space"><span class="ds-space__bar" style="width:var(--space-96)"></span>--space-96 · 96</div>
+      </div>
+      <p class="ds-note" style="margin-top:var(--space-32)"><code>--shadow-float</code> · layered soft shadow for floating images (hover image).</p>
+      <div style="width:160px;height:96px;margin-top:var(--space-16);background:var(--bg-surface-alt);border-radius:var(--radius-md);box-shadow:var(--shadow-float)"></div>
+    </section>
+
+    <!-- ============ COMPONENTS ============ -->
+    <section class="ds-block">
+      <h2 class="t-2xl">Nav</h2>
+      <p class="ds-note"><code>.site-nav</code> → <code>.site-nav__brand</code> + <code>.site-nav__links</code> → <code>.site-nav__link</code>. Links are secondary; the current page (<code>aria-current="page"</code>) is primary + underlined. Variants: <code>--overlay</code> (frosted, over a hero image), <code>--home</code> (sticky + frosted; name hidden and links centered until <code>.is-compact</code>, animated by js/nav.js).</p>
+      <div class="ds-specimen ds-specimen--page" style="padding:0">
+        <nav class="site-nav" aria-label="Example">
+          <a class="site-nav__brand" href="#">Rebecca Kim</a>
+          <div class="site-nav__links">
+            <a class="site-nav__link" href="#" aria-current="page">Work</a>
+            <a class="site-nav__link" href="#">About</a>
+          </div>
+        </nav>
+      </div>
+      <p class="ds-note" style="margin-top:var(--space-16)">Frosted over an image (<code>.site-nav--overlay</code>):</p>
+      <div style="position:relative;height:120px;border-radius:var(--radius-md);overflow:hidden;background:url(assets/gatech/gatech.cover.webp) center 30%/cover">
+        <nav class="site-nav site-nav--overlay" aria-label="Example">
+          <a class="site-nav__brand" href="#">Rebecca Kim</a>
+          <div class="site-nav__links">
+            <a class="site-nav__link" href="#">Work</a>
+            <a class="site-nav__link" href="#">About</a>
+          </div>
+        </nav>
+      </div>
+    </section>
+
+    <section class="ds-block">
+      <h2 class="t-2xl">Tag</h2>
+      <p class="ds-note"><code>.tag</code> · variants <code>.tag--alert</code>, <code>.tag--status</code>, <code>.tag--note</code>, <code>.tag--lg</code>. Used for section eyebrows, Problem/Solution numbering, Before/After.</p>
+      <div class="ds-row">
+        <span class="tag">Context</span>
+        <span class="tag">Solution 1.1</span>
+        <span class="tag">Before</span>
+        <span class="tag">After</span>
+        <span class="tag tag--alert">Edge Case</span>
+        <span class="tag tag--status">Beta launched</span>
+        <span class="tag tag--lg">Lead UX Designer</span>
+        <span class="tag tag--note">From 200+ Survey Respondents, students use avg 5.17 apps</span>
+      </div>
+    </section>
+
+    <section class="ds-block">
+      <h2 class="t-2xl">Section header</h2>
+      <p class="ds-note"><code>.section</code> → <code>.section__eyebrow</code> (a tag) + <code>.section__title</code> + optional <code>.section__lead</code> / <code>.section__body</code>.</p>
+      <div class="ds-specimen ds-specimen--page">
+        <span class="tag section__eyebrow">Context</span>
+        <h2 class="section__title">Georgia Tech doesn’t have one official app. Students typically have 5 “unofficial” apps.</h2>
+      </div>
+    </section>
+
+    <section class="ds-block">
+      <h2 class="t-2xl">Statement</h2>
+      <p class="ds-note"><code>.statement</code> is muted by default; wrap the key phrase in <code>&lt;strong&gt;</code>. <code>.statement--solid</code> for full-contrast (HMW).</p>
+      <div class="ds-specimen ds-specimen--page">
+        <p class="statement">Campus information is scattered, and <strong>students don’t trust what they find across 5 different apps</strong>. Outdated APIs make this more than a UI problem.</p>
+      </div>
+    </section>
+
+    <section class="ds-block">
+      <h2 class="t-2xl">Problem block + Solution row</h2>
+      <p class="ds-note"><code>.problem</code> wraps any number of <code>.solution</code>, <code>.compare</code> or <code>.callout</code> children.</p>
+      <article class="problem">
+        <header class="problem__header">
+          <span class="tag">Problem 1</span>
+          <h3 class="problem__title">Students Didn’t Trust Bus ETAs Or Menus Due To Outdated APIs</h3>
+        </header>
+        <div class="solution">
+          <div>
+            <span class="tag solution__tag">Solution 1.1</span>
+            <h4 class="solution__title">Predictive Idle time &amp; Capacity</h4>
+            <p class="solution__desc">We created our own model to predictively track API times</p>
+          </div>
+          <div class="media"></div>
+        </div>
+        <div class="callout">
+          <span class="tag tag--alert">Edge Case</span>
+          <p class="callout__title">Bad actors may flag too many menus incorrectly</p>
+          <p class="callout__desc">Short description of the edge case and how it was handled</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="ds-block">
+      <h2 class="t-2xl">Before / After</h2>
+      <p class="ds-note"><code>.compare</code> → two <code>.compare__item</code>.</p>
+      <div class="compare">
+        <div class="compare__item">
+          <span class="tag">Before</span>
+          <h4 class="compare__title">Room Reservations</h4>
+          <p class="compare__desc">We created our own model to predictively track API times</p>
+          <div class="media media--card"></div>
+        </div>
+        <div class="compare__item">
+          <span class="tag">After</span>
+          <h4 class="compare__title">Better formatting and easy modes</h4>
+          <p class="compare__desc">We created our own model to predictively track API times</p>
+          <div class="media media--card"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-block">
+      <h2 class="t-2xl">Media</h2>
+      <p class="ds-note"><code>.media</code> is an image frame that shows the placeholder fill until an image is added. Ratios: default 17:10 (solution rows), <code>--wide</code> 16:9, <code>--card</code> 5:4 (before/after), <code>--square</code>, <code>--auto</code>. Add <code>.media__note</code> to describe what goes there.</p>
+      <div class="card-grid" style="--cols:3">
+        <div class="media"><span class="media__note">default 17:10</span></div>
+        <div class="media media--wide"><span class="media__note">--wide 16:9</span></div>
+        <div class="media media--card"><span class="media__note">--card 5:4</span></div>
+      </div>
+    </section>
+
+    <section class="ds-block">
+      <h2 class="t-2xl">Device gallery</h2>
+      <p class="ds-note"><code>.device-gallery</code> → <code>.device</code>. Set columns with <code>--cols</code>. <code>.device__screen--empty</code> for a missing screen.</p>
+      <div class="device-gallery" style="--cols:3; max-width:480px">
+        <figure class="device"><div class="device__screen"><img src="assets/gatech/home.webp" alt=""></div><figcaption><div class="device__label">Home</div><div class="device__desc">Description</div></figcaption></figure>
+        <figure class="device"><div class="device__screen"><img src="assets/gatech/dining.webp" alt=""></div><figcaption><div class="device__label">Dining</div><div class="device__desc">Description</div></figcaption></figure>
+        <figure class="device"><div class="device__screen device__screen--empty"></div><figcaption><div class="device__label">Empty</div><div class="device__desc">Description</div></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="ds-block">
+      <h2 class="t-2xl">Stats</h2>
+      <p class="ds-note"><code>.stat-row</code> → <code>.stat</code>, followed by an optional <code>.status-line</code>.</p>
+      <div class="stat-row">
+        <div class="stat"><div class="stat__value">106</div><p class="stat__label">users signed up for beta</p></div>
+        <div class="stat"><div class="stat__value">10</div><p class="stat__label">features</p></div>
+        <div class="stat"><div class="stat__value">780</div><p class="stat__label">screens handed off</p></div>
+      </div>
+      <p class="status-line"><span class="tag tag--status">Beta launched</span> Official launch Spring 2027</p>
+    </section>
+
+    <section class="ds-block">
+      <h2 class="t-2xl">Ranked list</h2>
+      <p class="ds-note"><code>.ranked-list</code> auto-numbers its items.</p>
+      <ol class="ranked-list" style="max-width:360px">
+        <li class="ranked-list__item">Transportation <span class="ranked-list__value">XX%</span></li>
+        <li class="ranked-list__item">Dining <span class="ranked-list__value">XX%</span></li>
+      </ol>
+    </section>
+
+    <section class="ds-block">
+      <h2 class="t-2xl">Learning</h2>
+      <div class="learning">
+        <h3 class="learning__title">Organization and communication is key</h3>
+        <ul class="learning__list"><li>Bullet detail</li><li>Bullet detail</li></ul>
+      </div>
+    </section>
+
+    <section class="ds-block">
+      <h2 class="t-2xl">Project card</h2>
+      <p class="ds-note"><code>.project-card</code> (full-bleed, home) and <code>.project-card--compact</code> (grids, “More Projects”).</p>
+      <div class="card-grid">
+        <a class="project-card project-card--compact" href="work/georgia-tech.html">
+          <div class="project-card__cover"><img src="assets/gatech/gatech.cover.webp" alt=""></div>
+          <div class="project-card__body"><h3 class="project-card__title">0→1 Official Georgia Tech App for 50K+</h3><p class="project-card__desc">Compact variant</p></div>
+        </a>
+        <a class="project-card project-card--compact" href="#">
+          <div class="project-card__cover"></div>
+          <div class="project-card__body"><h3 class="project-card__title">Card with no cover yet</h3><p class="project-card__desc">Falls back to placeholder fill</p></div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Rebecca Kim<br>@2026 • All Rights Reserved</p>
+    <img class="site-footer__logo" src="assets/images/star-logo.png" alt="" width="124" height="128">
+  </footer>
+  <script src="js/footer.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/protect-images.js"></script>
+</body>
+</html>

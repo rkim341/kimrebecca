@@ -1,0 +1,155 @@
+/* =========================================================
+   DESIGN TOKENS — kimrebecca.com
+   Every color, size and space in the site comes from here.
+   Change a value once → it updates everywhere.
+   Values measured from the Figma case study frame (1440 wide).
+   ========================================================= */
+
+:root {
+  /* ---------- Color: neutrals ---------- */
+  --color-gray-0:   #ffffff;
+  --color-gray-25:  #fbfbfc;  /* raised surface (problem blocks, stat cards, list rows) */
+  --color-gray-50:  #f4f5f7;  /* page background */
+  --color-gray-75:  #edf0f4;  /* inset box inside a white callout */
+  --color-gray-100: #e3e5ea;  /* tag fill */
+  --color-gray-200: #dfe2ea;  /* media placeholder */
+  --color-gray-300: #c9ced8;  /* dividers (footer rule) */
+  --color-gray-400: #a9adb6;  /* muted / de-emphasized statement text */
+  --color-gray-500: #667085;  /* secondary text */
+  --color-gray-700: #3c4048;  /* tag text */
+  --color-gray-900: #161616;  /* primary text */
+
+  /* ---------- Color: accents ---------- */
+  --color-pink-50:  #fde8ef;
+  --color-pink-300: #ff7db8;  /* cursor, selection background */
+  --color-pink-700: #993b65;  /* selected text */
+  --color-pink-600: #c8195a;
+  --color-green-50: #e3f2e2;  /* status tag fill */
+  --color-green-500:#22a53a;
+
+  /* ---------- Color: semantic (use these in components) ---------- */
+  --bg-page:        var(--color-gray-50);
+  --bg-surface:     var(--color-gray-25);
+  --bg-surface-alt: var(--color-gray-0);
+  --bg-inset:       var(--color-gray-75);
+  --bg-placeholder: var(--color-gray-200);
+  --bg-tag:         var(--color-gray-100);
+
+  --text-primary:   var(--color-gray-900);
+  --text-secondary: var(--color-gray-500);
+  --text-muted:     var(--color-gray-400);
+  --text-tag:       var(--color-gray-700);
+
+  --border-subtle:  var(--color-gray-100);
+  --border-strong:  var(--color-gray-300);
+
+  /* ---------- Typography ---------- */
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-semibold:600;
+
+  /* Type scale — size + line-height pairs.
+     Scaled to a 30px title (x0.625 of the Figma frame), with a 14px floor for small text. */
+  --text-5xl: 30px;  --lh-5xl: 1.2;   /* case study title, stat numbers */
+  --text-display: clamp(40px, 6.2vw, 88px); --lh-display: 1; /* home landing name (REBECCA KIM) */
+  --text-title: 40px;   --lh-title: 1.15;   /* case study title */
+  --text-subtitle: 24px; --lh-subtitle: 1.35; /* case study summary under the title */
+  --text-section: 30px; --lh-section: 1.25; /* section titles + statements (Context, Problem, HMW, Demo…) */
+  --text-4xl: 25px;  --lh-4xl: 1.25;  /* statements: Context, Problem, HMW */
+  --text-3xl: 22px;  --lh-3xl: 1.3;   /* section titles */
+  --text-2xl: 20px;  --lh-2xl: 1.3;   /* problem titles, learnings */
+  --text-xl:  18px;  --lh-xl: 1.3;    /* home project titles */
+  --text-lg:  16px;  --lh-lg: 1.35;   /* solution titles, summary, device labels */
+  --text-md:  14px;  --lh-md: 1.45;   /* meta values, stat labels, list rows */
+  --text-base:14px;  --lh-base: 1.45; /* descriptions, tags, body */
+  --text-sm:  14px;  --lh-sm: 1.45;
+  --text-xs:  12px;  --lh-xs: 1.4;
+
+  --tracking-tight: -0.02em;
+  --tracking-snug:  -0.01em;
+  --tracking-wide:  0.02em;
+
+  /* ---------- Spacing ----------
+     Rule: every space is a multiple of 4px (2px or 0 only for very small gaps).
+     Each token is named by its pixel value: --space-16 is 16px. */
+  --space-0: 0px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --space-96: 96px;
+
+  /* Gap between major case-study sections: 248px on desktop, smaller on narrow screens */
+  --section-space: clamp(var(--space-64), 17.3vw, 248px);
+  /* Gap between the title/meta block and the first section (Context) */
+  --header-space: clamp(var(--space-64), 8.4vw, 120px);
+
+  /* ---------- Radius ---------- */
+  --radius-xs: 4px;   /* stat cards, inset boxes */
+  --radius-sm: 6px;   /* tags */
+  --radius-md: 8px;   /* media, problem blocks */
+  --radius-lg: 12px;  /* callouts */
+  --radius-xl: 16px;  /* list rows */
+  --radius-pill: 999px;
+
+  /* ---------- Shadow ----------
+     Layered and soft: a tight contact shadow plus wider, fainter ambient layers.
+     Tinted with the primary text color (#161616) instead of pure black. */
+  --shadow-float:
+    0 1px 2px rgba(22, 22, 22, 0.04),
+    0 4px 8px rgba(22, 22, 22, 0.04),
+    0 12px 24px rgba(22, 22, 22, 0.06),
+    0 24px 48px rgba(22, 22, 22, 0.06);
+
+  /* ---------- Texture ----------
+     Fine paper grain laid over the whole site (body::after). */
+  --texture-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0.33 0.33 0.33 0 -0.23 0.33 0.33 0.33 0 -0.23 0.33 0.33 0.33 0 -0.23 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); /* gray noise centered on 50%, so soft-light adds grain without darkening */
+  --texture-opacity: 0.7;
+  /* light specks laid on top too, so the grain also shows on dark text and dark image areas */
+  --texture-specks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.333 1.333 1.333 0 -2.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --texture-specks-opacity: 0.35;
+
+  /* ---------- Frosted glass (nav) ---------- */
+  --glass-bg: color-mix(in srgb, var(--bg-page) 40%, transparent);
+  --glass-blur: blur(20px) saturate(1.4);
+
+  /* ---------- Layout ---------- */
+  --container-max: 1440px;
+  --measure-section: 80%;   /* section titles + statements with nothing under them: 80% of the case study column */
+  --content-max: 60vw;    /* case study reading column: 60% of the screen */
+  --gutter: clamp(20px, 4vw, 56px);
+  --nav-height: 56px;
+  --nav-gutter: clamp(20px, 4vw, 40px); /* nav side padding, same on every page */
+}
+
+/* ---------- Type scale: tablet and phone ----------
+   Desktop sizes above stay as they are; smaller screens step the big type down
+   and the body text up so it's comfortable to read on a phone. */
+@media (min-width: 721px) and (max-width: 1023px) {
+  :root { --nav-gutter: 20px; } /* matches the home header's padding on tablets */
+}
+@media (max-width: 1023px) {
+  :root {
+    --text-title: 36px;
+    --text-subtitle: 22px;
+    --text-section: 26px;
+  }
+}
+@media (max-width: 720px) {
+  :root {
+    --text-title: 32px;
+    --text-subtitle: 20px;
+    --text-section: 24px;
+    --text-base: 16px; --lh-base: 1.5;
+  }
+}

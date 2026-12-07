@@ -1,0 +1,677 @@
+/* =========================================================
+   COMPONENTS — every reusable piece of the site.
+   Naming: .component, .component__part, .component--variant
+   See design-system.html for each one rendered.
+   ========================================================= */
+
+
+/* ---------- Site nav ----------
+   Name on the left, links on the right (all pages).
+   Home variant (.site-nav--home): fixed to the top. Landing state: no bar, no name,
+   links stacked on the right beside the big REBECCA KIM. js/nav.js adds .is-compact
+   once you start scrolling: the name moves into the bar and the links line up in a row. */
+.site-nav {
+  position: relative; z-index: 10;
+  height: var(--nav-height);
+  display: flex; align-items: center;
+  padding-inline: var(--nav-gutter); /* same side padding as the home nav at every size */
+  font-size: var(--text-lg);
+  text-transform: uppercase;
+}
+.site-nav__brand { color: var(--text-primary); text-decoration: none; line-height: 1; } /* line-height 1 on every page, so Home's scrolled bar and the other pages' bars match exactly */
+.site-nav__links { display: flex; gap: clamp(var(--space-32), 5.6vw, var(--space-80)); margin-left: auto; }
+/* Link states: not selected = secondary; selected (aria-current="page") = primary + underline */
+.site-nav__link { color: var(--text-secondary); text-decoration: none; }
+.site-nav__link:hover { color: var(--text-primary); }
+.site-nav__link[aria-current="page"] {
+  color: var(--text-primary);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: var(--space-4);
+}
+
+/* Frosted glass: translucent, blurs whatever scrolls behind it */
+.site-nav--overlay,
+.site-nav--home::before {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+}
+/* Over a hero image (case studies): fixed to the top, like the home bar once you scroll */
+.site-nav--overlay { position: fixed; inset: 0 0 auto 0; }
+
+/* Home: fixed; landing state = no bar, name hidden, links stacked on the right */
+.site-nav--home { position: fixed; inset: 0 0 auto 0; padding-inline: var(--gutter); } /* same side padding as the page below */
+.site-nav--home::before { /* the frosted bar, faded in for the compact state */
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  opacity: 0; transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.site-nav--home .site-nav__brand {
+  position: absolute; left: var(--gutter); top: calc(50% - 0.5em); line-height: 1;
+  visibility: hidden; transform-origin: 0 0;
+}
+.site-nav--home .site-nav__links {
+  position: absolute; right: var(--gutter); top: var(--space-80); /* level with the top of REBECCA KIM */
+  flex-direction: column; align-items: flex-end; gap: var(--space-8);
+}
+/* Compact state = same layout as every other page */
+.site-nav--home.is-compact::before { opacity: 1; }
+.site-nav--home.is-compact .site-nav__brand { visibility: visible; }
+.site-nav--home.is-compact .site-nav__links {
+  position: static; flex-direction: row; align-items: center;
+  gap: clamp(var(--space-32), 5.6vw, var(--space-80)); margin-left: auto;
+}
+/* the move between the two states is animated in js/nav.js */
+
+
+/* ---------- Intro (home header) ---------- */
+/* Home uses narrower side padding, matching the nav */
+.page-home { --gutter: clamp(var(--space-20), 4vw, var(--space-40)); }
+.intro { max-width: none; padding-top: var(--space-80); padding-bottom: var(--space-32); } /* full width, so its edges line up with the nav */
+.intro__name {
+  width: fit-content; transform-origin: 0 0; /* scales from its corner when it flies back from the nav */
+  font-size: var(--text-display); line-height: var(--lh-display);
+  font-weight: var(--weight-regular); letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+}
+.intro__name.is-hidden { visibility: hidden; } /* while it lives in the nav */
+/* Star walk (js/star-walk.js): the star logo rolls forward along the letters (down the gaps, up
+   the next letter), glows faintly where it touches (inside the letters only), gets stuck in the M
+   until lifted out, and can be dragged any time. Off the name it becomes a loose star in the header. Delete this block to remove it. */
+.intro__name { position: relative; }
+.intro__star { position: absolute; z-index: 1; left: 0; top: 0; height: auto; opacity: 0; touch-action: none; user-select: none; -webkit-user-drag: none; } /* can be dragged any time */
+.intro__star.is-ready { opacity: 1; } /* hidden until it's placed on the R */
+.intro { position: relative; } /* loose stars fall and bounce inside the header */
+.intro__help { /* "save me!" over the star when it's stuck: same style as the footer's "drag me!" */
+  position: absolute; z-index: 1; left: 0; top: 0;
+  font-size: 11px; line-height: 1; font-weight: var(--weight-regular);
+  letter-spacing: 0; text-transform: none; white-space: nowrap; color: var(--text-primary);
+  /* a smooth page-colored outline so it stays readable over the letters: a stroke drawn behind the fill */
+  -webkit-text-stroke: 4px var(--bg-page); paint-order: stroke fill;
+  pointer-events: none; user-select: none; opacity: 0; transition: opacity 0.3s ease;
+}
+.intro__help.is-shown { opacity: 1; }
+.intro__loose-star { position: absolute; z-index: 2; left: 0; top: 0; height: auto; touch-action: none; user-select: none; -webkit-user-drag: none; }
+.intro__glow { /* a copy of the name, clipped to the letters, so the glow only shows inside the text */
+  position: absolute; inset: 0; white-space: nowrap; color: transparent;
+  background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text;
+  pointer-events: none; user-select: none; -webkit-user-select: none;
+}
+/* the bio sits right under the name; roles (Currently / Previously) sit side by side on the right below it */
+.intro__bio {
+  margin-top: var(--space-16);
+  width: calc(50% - var(--space-12) / 2); /* right edge lines up with the right edge of the left case study (half the row, minus half the 12px column gap) */
+  font-size: var(--text-subtitle); line-height: var(--lh-subtitle);
+}
+.intro__roles {
+  display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--space-20) var(--space-80);
+  margin-top: var(--space-32);
+  font-size: var(--text-xl); line-height: var(--lh-xl);
+}
+.intro__role dt { margin-bottom: var(--space-4); color: var(--text-muted); }
+.intro__role a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: var(--space-4); }
+
+
+/* ---------- Project card (home list + "other projects") ---------- */
+.project-card { display: block; text-decoration: none; color: inherit; -webkit-user-drag: none; }
+/* title + description can be highlighted (js/select-links.js stops the click when text was selected) */
+.project-card__body { user-select: text; -webkit-user-select: text; }
+.project-card__cover {
+  aspect-ratio: 1328 / 368;
+  background: var(--bg-placeholder);
+  overflow: hidden;
+}
+.project-card__cover img,
+.project-card__cover video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, center); } /* set --focus on a cover to choose which part of the image shows */
+.project-card__body { padding: var(--space-12) var(--gutter) var(--space-32); }
+.project-card__title { font-size: var(--text-4xl); line-height: var(--lh-4xl); font-weight: var(--weight-medium); letter-spacing: var(--tracking-snug); }
+.project-card__desc { margin-top: var(--space-4); font-size: var(--text-xl); line-height: var(--lh-xl); }
+.project-list .project-card__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; } /* home: 2 lines, then … */
+
+/* Compact variant: grid cards (e.g. "Other Projects") */
+.project-card--compact .project-card__cover { aspect-ratio: 535 / 191; border-radius: var(--radius-md); }
+.project-card--compact .project-card__body { padding: var(--space-8) 0 0; }
+.project-card--compact .project-card__title { font-size: var(--text-lg); line-height: var(--lh-lg); letter-spacing: 0; }
+.project-card--compact .project-card__desc { font-size: var(--text-base); color: var(--text-secondary); }
+
+.project-list { display: grid; grid-template-columns: 1fr; } /* one case study per row */
+.project-list .project-card__cover { aspect-ratio: 2 / 1; }
+.project-list .project-card__body { padding-inline: var(--space-20); }
+
+/* ---------- Tag / label ---------- */
+.tag {
+  display: inline-flex; align-items: center; gap: var(--space-4);
+  padding: 2px var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--bg-tag);
+  color: var(--text-tag);
+  font-size: var(--text-sm); line-height: var(--lh-sm); font-weight: var(--weight-medium); /* stays 14px on phones too */
+  white-space: nowrap;
+}
+.tag--lg    { font-size: var(--text-md); line-height: var(--lh-md); }
+.tag--alert { background: var(--color-pink-50); color: var(--color-pink-600); }
+/* Status: dot + label (e.g. Beta launched) */
+.tag--status { gap: var(--space-8); background: var(--color-green-50); }
+.tag--status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--color-green-500)); }
+/* Note: quieter chip for a supporting fact or source */
+.tag--note  { color: var(--text-secondary); font-weight: var(--weight-regular); white-space: normal; padding: 4px var(--space-8); }
+
+
+/* ---------- Media (image frame + empty placeholder) ---------- */
+.media {
+  position: relative;
+  border-radius: var(--radius-md);
+  background: var(--bg-placeholder);
+  overflow: hidden;
+  aspect-ratio: var(--media-ratio, 17 / 10);
+}
+.media img, .media video { width: 100%; height: 100%; object-fit: cover; }
+.media--contain img { object-fit: contain; }
+.media--auto { aspect-ratio: auto; }
+.media--auto img { height: auto; }
+.media--wide   { --media-ratio: 16 / 9; }
+.media--card   { --media-ratio: 5 / 4; }
+.media--square { --media-ratio: 1 / 1; }
+/* Empty state: says what goes there so it’s easy to fill in later */
+.media__note {
+  position: absolute; inset: 0;
+  display: grid; place-items: center; padding: var(--space-16);
+  color: var(--text-secondary); font-size: var(--text-base); text-align: center;
+}
+
+
+/* ---------- Case study hero + header ---------- */
+.cs-hero { position: relative; }
+.cs-hero__image { height: clamp(240px, 34vw, 480px); overflow: hidden; background: var(--bg-placeholder); }
+.cs-hero__image img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.cs-hero__image::after {
+  content: ""; position: absolute; inset: auto 0 0 0; height: 50%;
+  /* eased (smoothstep) fade into the page color, fully solid for the last 15%, so there's no visible edge where it ends */
+  --fade: var(--bg-page);
+  background: linear-gradient(
+    color-mix(in srgb, var(--fade) 0%, transparent) 0%,
+    color-mix(in srgb, var(--fade) 3%, transparent) 8%,
+    color-mix(in srgb, var(--fade) 10%, transparent) 17%,
+    color-mix(in srgb, var(--fade) 22%, transparent) 26%,
+    color-mix(in srgb, var(--fade) 35%, transparent) 34%,
+    color-mix(in srgb, var(--fade) 50%, transparent) 42%,
+    color-mix(in srgb, var(--fade) 65%, transparent) 51%,
+    color-mix(in srgb, var(--fade) 78%, transparent) 59%,
+    color-mix(in srgb, var(--fade) 90%, transparent) 68%,
+    color-mix(in srgb, var(--fade) 97%, transparent) 76%,
+    color-mix(in srgb, var(--fade) 100%, transparent) 85%,
+    var(--fade) 100%);
+  pointer-events: none;
+}
+.cs-header { position: relative; }
+.cs-hero + .cs-layout > .cs-header { margin-top: calc(-1 * var(--space-32)); } /* pulled up into the solid end of the hero fade */
+.cs-header__title { font-size: var(--text-title); line-height: var(--lh-title); font-weight: var(--weight-medium); letter-spacing: var(--tracking-tight); }
+.cs-header__summary { margin-top: var(--space-12); font-size: var(--text-subtitle); line-height: var(--lh-subtitle); color: var(--text-secondary); }
+
+
+/* ---------- Meta list (Timeline / Role / Team) ---------- */
+.meta-list {
+  display: grid; grid-template-columns: 280px 270px 1fr;
+  gap: var(--space-16); margin-top: var(--space-40);
+}
+.meta-list__label { font-size: var(--text-base); color: var(--text-secondary); margin-bottom: var(--space-4); }
+.meta-list__value { font-size: var(--text-md); line-height: 1.5; }
+.meta-list__value + .meta-list__value { margin-top: var(--space-16); }
+.meta-list__value--note { font-style: italic; line-height: 1.3; }
+.meta-list__value--secondary { color: var(--text-secondary); }
+.meta-list__tags { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); width: fit-content; } /* hover area = the tags and the gaps between them */
+
+/* ---------- Hover image (follows the cursor over [data-hover-image]) ---------- */
+.hover-image {
+  position: fixed; top: 0; left: 0; z-index: 50;
+  width: min(400px, 100vw - 32px); max-height: calc(100vh - 32px); object-fit: contain; border-radius: var(--radius-md);
+  box-shadow: var(--shadow-float);
+  pointer-events: none; display: none;
+}
+.hover-image.is-visible { display: block; }
+
+/* Image modal: opens when a [data-hover-image] element is clicked; click anywhere to close */
+.image-modal {
+  position: fixed; inset: 0; z-index: 90;
+  display: none; place-items: center;
+  padding: var(--space-48);
+  background: color-mix(in srgb, var(--text-primary) 50%, transparent);
+}
+.image-modal.is-open { display: grid; }
+.image-modal:focus { outline: none; }
+.image-modal__image {
+  max-width: min(70vw, 960px); max-height: 70vh; width: auto; height: auto;
+  margin: auto; border-radius: var(--radius-md);
+}
+
+
+/* ---------- Case study layout: sticky TOC + reading column ---------- */
+.cs-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--content-max)) minmax(0, 1fr);
+  column-gap: var(--space-20);
+  padding-inline: var(--space-20);
+  padding-bottom: var(--section-space);
+}
+/* Row 1: title/meta. Row 2: TOC + case study body, so the TOC starts level with Context */
+.cs-layout > .cs-header { grid-column: 2; grid-row: 1; }
+.cs-layout > .content   { grid-column: 2; grid-row: 2; }
+.cs-layout > .content > .section:first-child { padding-top: var(--header-space); }
+.toc {
+  grid-column: 1; grid-row: 2;
+  position: sticky; top: var(--toc-top, var(--space-64)); align-self: start; /* --toc-top is set in toc.js so it sticks centered vertically */
+  margin-top: var(--header-space); /* = Context's top padding, so the tops line up */
+  padding-left: var(--space-12);
+  display: flex; flex-direction: column; gap: var(--space-12);
+  font-size: var(--text-base);
+}
+.toc__back {
+  display: grid; place-items: center;
+  width: 28px; height: 28px; margin-bottom: var(--space-12);
+  border-radius: 50%; background: var(--bg-tag); color: var(--text-secondary);
+  text-decoration: none; font-size: var(--text-sm);
+}
+.toc__back:hover { color: var(--text-primary); }
+.toc__link { position: relative; color: var(--text-muted); text-decoration: none; }
+.toc__link:hover { color: var(--text-primary); }
+.toc__link[aria-current="true"] { color: var(--color-pink-300); } /* same pink as the cursor */
+/* One dot for the whole TOC (added by js/toc.js); it slides to the current link */
+.toc__dot {
+  position: absolute; top: 0; left: calc(var(--space-12) - var(--space-8)); /* 8px left of the link text */
+  line-height: var(--lh-base); color: var(--color-pink-300);
+  pointer-events: none;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); /* ease-out */
+}
+.toc__dot.is-instant { transition: none; }
+/* Tablets (721–1240px): no TOC; the reading column is 70% of the screen, centered,
+   (section titles + statements use its full width: see Responsive below) */
+@media (max-width: 1240px) {
+  .toc { display: none; }
+  .cs-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 70vw) minmax(0, 1fr); column-gap: 0; }
+  :root { --content-max: 100%; }
+}
+/* Home, under 1024px: no room for the stacked links beside the name, so they sit in a row at the top.
+   The home text steps down too, to fit the narrower columns (phones use the same sizes). */
+@media (max-width: 1023px) {
+  .intro__bio { font-size: var(--text-2xl); line-height: var(--lh-2xl); }       /* 20px */
+  .intro__roles { font-size: var(--text-lg); line-height: var(--lh-lg); }       /* 16px */
+  .project-card__title { font-size: var(--text-2xl); line-height: var(--lh-2xl); } /* 20px */
+  .project-card__desc { font-size: var(--text-lg); line-height: var(--lh-lg); }    /* 16px */
+  .site-nav--home .site-nav__links { position: static; flex-direction: row; align-items: center; margin-left: auto; gap: clamp(var(--space-32), 5.6vw, var(--space-80)); } /* same gap as the scrolled bar, so nothing shifts */
+}
+/* Home, tablets (721–1023px, two case studies per row): the header has 20px side padding,
+   and Currently / Previously sit over the right-hand case study: Currently starts at its
+   left edge, Previously ends at the page's right padding */
+@media (min-width: 721px) and (max-width: 1023px) {
+  .page-home .intro, .page-home .site-nav--home { --gutter: var(--space-20); }
+  .intro__roles {
+    display: flex; justify-content: space-between; gap: var(--space-12); /* Previously ends at the right padding */
+    padding-left: calc(50% + var(--space-12) / 2); /* = the right case study's left edge */
+  }
+}
+/* Phone: the reading column uses the full width */
+@media (max-width: 720px) {
+  .cs-layout { grid-template-columns: minmax(0, 1fr); padding-inline: var(--gutter); }
+  .cs-layout > .content, .cs-layout > .cs-header { grid-column: 1; }
+}
+
+
+/* ---------- Section (eyebrow tag + title + content) ---------- */
+.section { padding-top: var(--section-space); }
+.section__eyebrow { margin-bottom: var(--space-16); }
+.section__title { font-size: var(--text-section); line-height: var(--lh-section); font-weight: var(--weight-medium); letter-spacing: var(--tracking-snug); max-width: var(--measure-section); }
+.section__title--lg { letter-spacing: var(--tracking-tight); }
+/* a title with content under it (images, lists, cards) spans the full column */
+.section__title:has(+ .section__body) { max-width: none; }
+.section__title small { font-size: var(--text-md); font-weight: var(--weight-regular); letter-spacing: 0; }
+.section__lead { margin-top: var(--space-16); }
+.section__body { margin-top: var(--space-16); }
+.section__body--lg { margin-top: var(--space-24); }
+
+
+/* ---------- Statement (big sentence with emphasis/muted spans) ---------- */
+.statement {
+  font-size: var(--text-section); line-height: var(--lh-section); font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-tight); color: var(--text-muted);
+  max-width: var(--measure-section);
+}
+.statement strong { color: var(--text-primary); font-weight: inherit; }
+.statement--solid { color: var(--text-primary); }
+
+
+/* ---------- Device gallery (row of phone screens) ---------- */
+.device-gallery {
+  display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr));
+  gap: var(--space-12);
+}
+.device { text-align: center; }
+.device__screen { aspect-ratio: 675 / 1380; overflow: hidden; }
+.device__screen img { width: 100%; height: 100%; object-fit: contain; }
+.device__screen--empty { background: var(--bg-placeholder); border-radius: 24px; }
+.device__label { margin-top: var(--space-12); font-size: var(--text-lg); line-height: var(--lh-lg); font-weight: var(--weight-medium); }
+.device__desc { font-size: var(--text-md); color: var(--text-secondary); }
+/* Tablet and phone: a swipeable row (js/carousel.js), cut off at the edges of the
+   case study column. Part of the next phone shows so you know to scroll, and
+   whichever side has more to see fades out before the edge. */
+@media (max-width: 1240px) {
+  .device-gallery {
+    --visible: 3.3; /* 3 phones in view, plus a peek of the next one */
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent);
+            mask-image: linear-gradient(to right, transparent, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent);
+  }
+  .device-gallery::-webkit-scrollbar { display: none; }
+  .device { flex: 0 0 calc((100% - (var(--visible) - 1) * var(--space-12)) / var(--visible)); scroll-snap-align: start; }
+}
+@media (max-width: 720px) {
+  .device-gallery { --visible: 2.5; }
+  .device { flex-basis: calc((100% - 2 * var(--space-12)) / 2.5); }
+}
+
+
+/* ---------- Ranked list (affinity themes) ---------- */
+.ranked-list { display: flex; flex-direction: column; gap: var(--space-8); list-style: none; counter-reset: rank; }
+.ranked-list__item {
+  counter-increment: rank;
+  flex: 1; /* rows share the height of the image beside them */
+  display: flex; align-items: center; gap: var(--space-16);
+  padding: var(--space-8);
+  background: var(--bg-surface); border-radius: var(--radius-xl);
+  font-size: var(--text-xl); line-height: var(--lh-xl);
+}
+.ranked-list__item::before {
+  content: counter(rank);
+  display: grid; place-items: center; flex: none;
+  width: 28px; height: 36px; border-radius: var(--radius-sm);
+  background: var(--bg-inset); color: var(--text-muted);
+  font-size: var(--text-lg);
+}
+.ranked-list__value { margin-left: auto; font-size: var(--text-2xl); font-weight: var(--weight-medium); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+/* Research hover (js/research.js): the hovered row stays, the others fade back,
+   and the image beside the list turns into that theme's details */
+.ranked-list__item { transition: opacity 0.2s ease; }
+.ranked-list.has-active .ranked-list__item:not(.is-active) { opacity: 0.4; }
+.ranked-list__item:focus-visible { outline: 2px solid var(--color-pink-300); outline-offset: 2px; }
+.research__media img { transition: opacity 0.25s ease; }
+.research__media.is-showing img { opacity: 0; }
+.research-panel {
+  position: absolute; inset: 0; overflow: auto;
+  display: flex; flex-direction: column; gap: var(--space-8);
+  padding: var(--space-24);
+  background: var(--bg-inset);
+  font-size: var(--text-md); line-height: var(--lh-md);
+  animation: research-in 0.25s ease both;
+}
+.research-panel[hidden] { display: none; }
+@keyframes research-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.research-panel__label { margin-top: var(--space-8); font-size: var(--text-xs); line-height: var(--lh-xs); letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text-secondary); }
+.research-panel__label:first-child { margin-top: 0; }
+.research-panel__title { font-size: var(--text-2xl); line-height: var(--lh-2xl); font-weight: var(--weight-medium); }
+.research-panel__notes { color: var(--text-secondary); }
+.research-panel__quotes { display: flex; flex-direction: column; gap: var(--space-8); list-style: none; }
+.research-panel__quotes li { padding-left: var(--space-12); border-left: 2px solid var(--border-strong); }
+.research-panel__became { font-weight: var(--weight-medium); }
+/* Tablet and phone (js/research.js): the card is always showing in place of the
+   image, and the list shrinks to just its number bubbles beside it. Hover or tap
+   a number to switch themes (the theme names stay in the page for screen readers). */
+@media (max-width: 1023px) {
+  .research.split { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-12); align-items: start; }
+  .research__media { min-height: 0; background: none; overflow: visible; }
+  .research__media > img { display: none; }
+  .research-panel { position: static; border-radius: var(--radius-lg); overflow: visible; }
+  .research .ranked-list__item {
+    flex: none; padding: 0; background: none; border-radius: var(--radius-md);
+    font-size: 0; line-height: 0; cursor: pointer;
+  }
+  .research .ranked-list__value { display: none; }
+  .research .ranked-list__item::before {
+    width: 40px; height: 40px; border-radius: var(--radius-md);
+    background: var(--bg-surface); color: var(--text-secondary);
+    font-size: var(--text-lg); line-height: var(--lh-lg);
+  }
+  .research .ranked-list__item.is-active::before { background: var(--bg-inset); color: var(--text-primary); }
+  .research .ranked-list.has-active .ranked-list__item:not(.is-active) { opacity: 1; }
+}
+
+/* Image + list side by side */
+.team-photos { /* big photo on the left, two stacked on the right */
+  display: grid; grid-template-columns: 664fr 572fr; grid-template-rows: 195fr 225fr; gap: var(--space-8);
+  aspect-ratio: 1246 / 430;
+}
+.team-photos > .media { aspect-ratio: auto; }
+.team-photos img { opacity: 0.9; }
+.team-photos > .media:first-child { grid-row: span 2; }
+.split { display: grid; grid-template-columns: 582fr 492fr; gap: var(--space-16); align-items: stretch; }
+.split > .media { border-radius: var(--radius-lg); }
+
+/* Fill: media takes the height of its grid row (cropped from the top) */
+.media--fill { aspect-ratio: auto; min-height: 240px; }
+.media--fill img { position: absolute; inset: 0; object-position: top; }
+
+
+/* ---------- Problem block (container for solutions) ---------- */
+.problem {
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-12);
+  display: flex; flex-direction: column; gap: var(--space-40);
+}
+.problem + .problem { margin-top: var(--space-12); }
+.problem__header .tag { margin-bottom: var(--space-12); }
+.problem__title { font-size: var(--text-2xl); line-height: var(--lh-2xl); font-weight: var(--weight-medium); letter-spacing: var(--tracking-snug); }
+
+
+/* ---------- Solution row (text left, media right) ---------- */
+.solution { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: var(--space-16); align-items: start; }
+.solution__tag { margin-bottom: var(--space-16); }
+.solution__title { font-size: var(--text-lg); line-height: var(--lh-lg); font-weight: var(--weight-medium); }
+.solution__desc { margin-top: var(--space-4); font-size: var(--text-base); line-height: 1.3; color: var(--text-secondary); }
+.solution__desc ul { padding-left: var(--space-16); }
+
+
+/* ---------- Before / After pair ---------- */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.compare__item .tag { margin-bottom: var(--space-16); }
+.compare__title { font-size: var(--text-lg); line-height: var(--lh-lg); font-weight: var(--weight-medium); }
+.compare__desc { margin-top: var(--space-4); font-size: var(--text-base); color: var(--text-secondary); }
+.compare__item .media { margin-top: var(--space-12); }
+
+
+/* ---------- Callout (edge case) ---------- */
+/* Sits tight under the solution above it (--space-12 instead of the --space-40 problem gap) */
+.callout { background: var(--bg-surface-alt); border-radius: var(--radius-lg); padding: var(--space-8); margin-top: calc(var(--space-12) - var(--space-40)); }
+.callout .tag { margin-bottom: var(--space-8); }
+.callout__title { font-size: var(--text-md); line-height: var(--lh-md); font-weight: var(--weight-medium); }
+.callout__desc { font-size: var(--text-base); color: var(--text-secondary); }
+.callout__body {
+  margin-top: var(--space-12); min-height: 96px;
+  display: grid; place-items: center; padding: var(--space-12);
+  background: var(--bg-inset); border-radius: var(--radius-xs);
+  font-size: var(--text-md); line-height: 1.3; text-align: center;
+}
+
+
+/* ---------- Stats ---------- */
+.stat-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); }
+.stat { background: var(--bg-surface); border-radius: var(--radius-xs); padding: var(--space-24) var(--space-12) var(--space-20); }
+.stat__value { font-size: var(--text-5xl); line-height: 1; font-weight: var(--weight-semibold); letter-spacing: var(--tracking-tight); font-variant-numeric: tabular-nums; }
+.stat__label { margin-top: var(--space-12); font-size: var(--text-md); line-height: var(--lh-md); }
+.status-line { display: flex; align-items: center; gap: var(--space-8); margin-top: var(--space-12); font-size: var(--text-base); }
+
+
+/* ---------- Learning (heading + bullets or paragraph) ---------- */
+.learning + .learning { margin-top: var(--space-32); }
+.learning__title { font-size: var(--text-2xl); line-height: var(--lh-2xl); font-weight: var(--weight-medium); letter-spacing: var(--tracking-snug); }
+.learning__body { margin-top: var(--space-12); color: var(--text-secondary); font-size: var(--text-base); line-height: 1.3; }
+.learning__list { padding-left: var(--space-16); }
+.learning__list li + li { margin-top: var(--space-16); }
+
+
+/* ---------- Card grid ---------- */
+.card-grid { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: var(--space-12); }
+
+
+/* ---------- Footer ---------- */
+.site-footer {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  padding-block: var(--space-32) var(--space-24); padding-inline: var(--gutter);
+  border-top: 1px solid var(--border-strong);
+  font-size: var(--text-md); line-height: 1.5;
+}
+.site-footer__logo { width: 40px; height: auto; }
+
+/* Footer physics (js/footer.js): logos fall, bounce and can be dragged/tossed inside the footer.
+   Ported from kimrebecca-site. */
+.site-footer--physics { position: relative; overflow: hidden; }
+.footer__logo {
+  position: absolute; top: 0; left: 0;
+  width: 40px; height: 40px;
+  cursor: grab; touch-action: none; user-select: none;
+  -webkit-user-drag: none; will-change: transform;
+}
+.footer__logo.is-dragging { cursor: grabbing; }
+.footer__hint {
+  position: absolute; transform: translate(-50%, -100%);
+  font-size: 11px; line-height: 1; white-space: nowrap;
+  pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
+}
+.footer__hint.is-visible { opacity: 1; }
+
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1240px) { /* tablets: the narrower column splits Timeline / Role / Team evenly */
+  .meta-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .section__title, .statement { max-width: none; } /* full width of the case study column */
+}
+@media (max-width: 720px) {
+  .meta-list, .stat-row { grid-template-columns: 1fr; }
+  .solution, .compare, .split { grid-template-columns: 1fr; }
+  .card-grid { --cols: 1; }
+  .intro__roles { justify-content: flex-start; gap: var(--space-16) var(--space-48); }
+  .intro__bio { width: auto; }
+  .team-photos { grid-template-columns: 1fr; grid-template-rows: none; aspect-ratio: auto; }
+  .team-photos > .media { aspect-ratio: 3 / 2; }
+  .team-photos > .media:first-child { grid-row: auto; }
+  .project-list .project-card__cover { aspect-ratio: 4 / 3; }
+  .project-card__title { font-size: var(--text-2xl); line-height: var(--lh-2xl); }
+  .project-card__desc { font-size: var(--text-lg); line-height: var(--lh-lg); }
+  .problem { padding: var(--space-12); gap: var(--space-40); }
+  /* one column: Before and After get space between them, and each tag sits close to its own title */
+  .compare { gap: var(--space-24); }
+  /* section titles and statements use the full width of the case study */
+  .section__title, .statement { max-width: none; }
+  .compare__item .tag, .solution__tag { margin-bottom: var(--space-8); }
+  .callout { margin-top: 0; }
+  /* nav: name stays on one line, tighter link gap */
+  .site-nav__brand { white-space: nowrap; }
+  .site-nav__links, .site-nav--home .site-nav__links, .site-nav--home.is-compact .site-nav__links { gap: var(--space-20); }
+}
+
+
+/* ---------- About page ---------- */
+/* Nav that stays on top while scrolling, frosted like the others */
+.site-nav--sticky {
+  position: sticky; top: 0;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+}
+.about { max-width: 1120px; padding-top: var(--space-64); padding-bottom: var(--space-96); }
+.about-intro { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-24); align-items: start; }
+/* portrait: plain frame, rounded corners, slightly faded */
+.polaroid { border-radius: var(--radius-md); overflow: hidden; opacity: 0.9; background: var(--bg-surface); } /* #FBFBFC behind the cut-out photo */
+.polaroid { aspect-ratio: 395 / 428; }
+/* sized so the crossed arms show at the bottom, head a little below the top edge, centered;
+   percentages of the frame width, so it holds at every size (the photo's sides are transparent,
+   so the fill shows there) */
+.polaroid img { display: block; width: 106%; max-width: none; height: auto; margin: -9.2% 0 0 -4.8%; }
+.about-intro__text { display: flex; flex-direction: column; gap: var(--space-16); font-size: var(--text-2xl); line-height: var(--lh-2xl); }
+.about-intro__text p:not(:first-child) { color: var(--text-secondary); }
+
+.about-section { padding-top: var(--space-96); }
+.about-section__title { margin-bottom: var(--space-24); font-size: var(--text-section); line-height: var(--lh-section); font-weight: var(--weight-medium); letter-spacing: var(--tracking-snug); }
+
+/* Experiences: logo · role + org · years */
+.exp-list { list-style: none; display: flex; flex-direction: column; gap: var(--space-8); }
+.exp {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: var(--space-16); align-items: center;
+  padding: var(--space-12) var(--space-16); background: var(--bg-surface); border-radius: var(--radius-xl);
+}
+.exp__logo { width: 40px; height: 40px; object-fit: contain; border-radius: var(--radius-md); }
+.exp__role { font-size: var(--text-lg); line-height: var(--lh-lg); font-weight: var(--weight-medium); }
+.exp__org, .exp__years { font-size: var(--text-md); line-height: var(--lh-md); color: var(--text-secondary); }
+.exp__org a { color: inherit; }
+.exp__org a:hover { color: var(--text-primary); }
+.exp__years { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Contact + key skills */
+.contact-card { background: var(--bg-surface); border-radius: var(--radius-xl); padding: var(--space-24); font-size: var(--text-lg); line-height: var(--lh-lg); }
+.contact-card__title { margin-bottom: var(--space-12); font-size: var(--text-2xl); line-height: var(--lh-2xl); font-weight: var(--weight-medium); }
+.contact-card a { color: var(--text-primary); }
+.contact-card p + p { margin-top: var(--space-4); }
+
+@media (max-width: 720px) {
+  .about { padding-top: var(--space-40); padding-bottom: var(--space-64); }
+  .about-intro { grid-template-columns: 1fr; gap: var(--space-40); }
+  .polaroid { width: 200px; }
+  .about-intro__text { font-size: var(--text-lg); line-height: var(--lh-lg); }
+  .about-section { padding-top: var(--space-64); }
+  .exp { padding: var(--space-12); gap: var(--space-12); }
+  .exp__role { font-size: var(--text-base); line-height: var(--lh-base); }
+}
+
+/* ---------- Custom cursor (js/cursor.js) ---------- */
+.has-custom-cursor, .has-custom-cursor * { cursor: none !important; }
+.cursor {
+  --cursor-w: 16px; --cursor-h: 16px;
+  position: fixed; top: 0; left: 0; z-index: 100;
+  width: var(--cursor-w); height: var(--cursor-h);
+  margin: calc(var(--cursor-h) / -2) 0 0 calc(var(--cursor-w) / -2); /* center on the pointer */
+  border-radius: 50%;
+  background: var(--color-pink-300);
+  pointer-events: none; display: none;
+  /* changing shape (dot, small dot, text bar) eases out; position (transform) follows the pointer instantly */
+  transition-property: width, height, margin, border-radius;
+  transition-duration: 0.25s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cursor.is-visible { display: block; }
+.cursor.is-action { --cursor-w: 8px; --cursor-h: 8px; }           /* over something clickable or with a hover action */
+.cursor.is-text   { --cursor-w: 4px; --cursor-h: var(--cursor-text-h, 16px); border-radius: 0; } /* over text: as tall as the text's capital letters (set in js) */
+
+
+/* ---------- Paper texture ----------
+   Two fixed layers of fine noise over the whole site, images and text included.
+   Strength: --texture-opacity and --texture-specks-opacity in tokens.css. Never blocks clicks. */
+body::before,
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 80; pointer-events: none;
+  background-size: 200px 200px;
+}
+/* light specks: show on text and dark areas, almost invisible on the light page */
+body::before {
+  background-image: var(--texture-specks);
+  opacity: var(--texture-specks-opacity);
+}
+/* grain: soft-light, so light areas get texture without changing color */
+body::after {
+  background-image: var(--texture-paper);
+  background-size: 200px 200px;
+  mix-blend-mode: soft-light;
+  opacity: var(--texture-opacity);
+}
+
+
+/* ---------- Page transition: the nav text moves to its place on the next page ----------
+   Going between pages, the name and WORK / PLAY / ABOUT glide from where they were to where
+   they are on the new page (e.g. from Home's stacked links to the row on a case study).
+   Quick ease-out, everything moving together. Browsers without cross-page view
+   transitions just change page as before. */
+@view-transition { navigation: auto; }
+.site-nav__brand { view-transition-name: nav-brand; }
+.site-nav__link:nth-child(1) { view-transition-name: nav-work; }
+.site-nav__link:nth-child(2) { view-transition-name: nav-play; }
+.site-nav__link:nth-child(3) { view-transition-name: nav-about; }
+/* Home before scrolling: the small name is hidden, so the big REBECCA KIM moves instead */
+.site-nav--home:not(.is-compact) .site-nav__brand { view-transition-name: none; }
+.page-home:has(.site-nav--home:not(.is-compact)) .intro__name { view-transition-name: nav-brand; }
+::view-transition-group(*) { animation-duration: 0.4s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}

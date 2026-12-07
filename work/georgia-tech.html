@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Georgia Tech App | Rebecca Kim</title>
+  <link rel="icon" href="../assets/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+
+  <!-- ============ HERO ============ -->
+  <div class="cs-hero">
+    <nav class="site-nav site-nav--overlay" aria-label="Primary">
+      <a class="site-nav__brand" href="../index.html">Rebecca Kim</a>
+      <div class="site-nav__links">
+        <a class="site-nav__link" href="../index.html" aria-current="page">Work</a>
+        <a class="site-nav__link" href="../about.html">About</a>
+      </div>
+    </nav>
+    <div class="cs-hero__image">
+      <img src="../assets/gatech/gatech.cover.webp" srcset="../assets/gatech/gatech.cover-1200.webp 1200w, ../assets/gatech/gatech.cover.webp 2400w" sizes="100vw" alt="Georgia Tech app home screen and dining map">
+    </div>
+  </div>
+
+  <main class="cs-layout">
+
+    <!-- TOC: sticky, desktop and tablet (hidden on phones) -->
+    <nav class="toc" aria-label="On this page">
+      <a class="toc__back" href="../index.html" aria-label="Back to work">←</a>
+      <a class="toc__link" href="#context">Context</a>
+      <a class="toc__link" href="#solution">Solution</a>
+      <a class="toc__link" href="#demo">Demo</a>
+      <a class="toc__link" href="#research">Research</a>
+      <a class="toc__link" href="#decisions">Design Decisions</a>
+      <a class="toc__link" href="#impact">Impact</a>
+      <a class="toc__link" href="#reflection">Reflection</a>
+    </nav>
+
+    <!-- Overview -->
+    <header class="cs-header" id="overview">
+      <h1 class="cs-header__title">0→1 Official Georgia Tech App for 50K+</h1>
+      <p class="cs-header__summary">Leading 8 junior designers and working with 26 developers to bring five campus tools into one app students and staff can trust</p>
+
+      <dl class="meta-list">
+        <div>
+          <dt class="meta-list__label">Timeline</dt>
+          <dd class="meta-list__value">January - Present</dd>
+          <dd class="meta-list__value meta-list__value--note">Beta: EOY Fall 2026<br>Launch: Spring 2027</dd>
+        </div>
+        <div>
+          <dt class="meta-list__label">Role</dt>
+          <dd class="meta-list__value"><span class="tag tag--lg" data-hover-image="../assets/gatech/gatech.team.png">Lead UX Designer</span></dd>
+        </div>
+        <div>
+          <dt class="meta-list__label">Team</dt>
+          <dd class="meta-list__value meta-list__tags" data-hover-image="../assets/gatech/gatech.team.png">
+            <span class="tag tag--lg">1 Lead UX Designer</span>
+            <span class="tag tag--lg">4 Jr UX Designer</span>
+            <span class="tag tag--lg">26 Developers</span>
+          </dd>
+        </div>
+      </dl>
+    </header>
+
+    <div class="content">
+
+
+      <!-- Context -->
+      <section class="section" id="context">
+        <span class="tag section__eyebrow">Context</span>
+        <h2 class="section__title section__title--lg">Georgia Tech doesn’t have one official app. Students typically have 5 ”unofficial” apps.</h2>
+        <p class="section__lead"><span class="tag tag--note">From 200+ Survey Respondents, students use avg 5.17 apps throughout their day</span></p>
+      </section>
+
+      <!-- Problem -->
+      <section class="section" id="problem">
+        <span class="tag section__eyebrow">Problem</span>
+        <p class="statement">Campus information is scattered, and <strong>students don’t trust what they find across 5 different apps</strong>. Outdated APIs make this more than a UI problem.</p>
+      </section>
+
+      <!-- HMW -->
+      <section class="section">
+        <span class="tag section__eyebrow">HMW</span>
+        <p class="statement statement--solid">How might we bring a student’s campus day into one place, and help them trust it when the data behind it isn’t perfect?</p>
+      </section>
+
+      <!-- Solution: core features -->
+      <section class="section" id="solution">
+        <span class="tag section__eyebrow">Solution</span>
+        <h2 class="section__title section__title--lg">Core Features</h2>
+        <div class="section__body section__body--lg device-gallery">
+          <figure class="device">
+            <div class="device__screen"><img src="../assets/gatech/home.webp" loading="lazy" alt="Home screen"></div>
+            <figcaption><div class="device__label">Home</div><div class="device__desc">Description</div></figcaption>
+          </figure>
+          <figure class="device">
+            <div class="device__screen"><img src="../assets/gatech/events.webp" loading="lazy" alt="Events and news screen"></div>
+            <figcaption><div class="device__label">Events/ News</div><div class="device__desc">Description</div></figcaption>
+          </figure>
+          <figure class="device">
+            <div class="device__screen"><img src="../assets/gatech/bus.webp" loading="lazy" alt="Map and bus screen"></div>
+            <figcaption><div class="device__label">Map/ Buses</div><div class="device__desc">Description</div></figcaption>
+          </figure>
+          <figure class="device">
+            <div class="device__screen"><img src="../assets/gatech/booking.webp" loading="lazy" alt="Room booking screen"></div>
+            <figcaption><div class="device__label">Room Booking</div><div class="device__desc">Description</div></figcaption>
+          </figure>
+          <figure class="device">
+            <div class="device__screen"><img src="../assets/gatech/dining.webp" loading="lazy" alt="Dining screen"></div>
+            <figcaption><div class="device__label">Dining</div><div class="device__desc">Description</div></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Demo -->
+      <section class="section" id="demo">
+        <span class="tag section__eyebrow">Demo</span>
+        <h2 class="section__title">Fully functional app with working backend APIs &amp; Models</h2>
+        <div class="section__body media media--wide"></div>
+      </section>
+
+      <!-- Research -->
+      <section class="section" id="research">
+        <span class="tag section__eyebrow">Research</span>
+        <h2 class="section__title">200+ students surveyed - affinity mapped into 7 themes to prioritize features</h2>
+        <div class="section__body section__body--lg split research">
+          <div class="media media--fill research__media">
+            <img src="../assets/gatech/affinitymap.webp" loading="lazy" alt="Affinity map of survey responses grouped into themes">
+            <!-- what each theme was about: shown in place of the image while its row is hovered (js/research.js) -->
+            <div class="research-panel" data-theme="transportation" hidden>
+              <p class="research-panel__label">Theme 1 of 7</p>
+              <h3 class="research-panel__title">Transportation</h3>
+              <p class="research-panel__notes">19 notes from students</p>
+              <p class="research-panel__desc">The largest cluster. Students struggled to read bus routes and times, and didn’t trust arrival estimates or service status.</p>
+              <p class="research-panel__label">What students said</p>
+              <ul class="research-panel__quotes">
+                <li>“Not being able to tell which way bus is going on TransLoc app”</li>
+                <li>“Can you make it so we can favorite bus routes please”</li>
+                <li>“The bus schedules are inaccurate. Sometimes the buses are listed as in service but won’t stop to pick up students.”</li>
+              </ul>
+              <p class="research-panel__label">Became</p>
+              <p class="research-panel__became">Live ETAs, bus capacity and favorite routes</p>
+            </div>
+            <div class="research-panel" data-theme="news" hidden>
+              <p class="research-panel__label">Theme 2 of 7</p>
+              <h3 class="research-panel__title">Official news and dates</h3>
+              <p class="research-panel__notes">13 notes from students</p>
+              <p class="research-panel__desc">Key dates and announcements were scattered across email, apps and web pages, and students didn’t trust what they found.</p>
+              <p class="research-panel__label">What students said</p>
+              <ul class="research-panel__quotes">
+                <li>“A lot of webpages are really outdated”</li>
+                <li>“Different apps for almost everything on tech: buses, food, canvas, buzzport, etc.”</li>
+                <li>“Easily accessing the academic calendar”</li>
+              </ul>
+              <p class="research-panel__label">Became</p>
+              <p class="research-panel__became">Filterable official dates and news</p>
+            </div>
+            <div class="research-panel" data-theme="resources" hidden>
+              <p class="research-panel__label">Theme 3 of 7</p>
+              <h3 class="research-panel__title">Campus resources</h3>
+              <p class="research-panel__notes">11 notes from students</p>
+              <p class="research-panel__desc">Services like printing, appointments, study spots and graduate information were hard to find or inconsistent.</p>
+              <p class="research-panel__label">What students said</p>
+              <ul class="research-panel__quotes">
+                <li>“A search function on an app containing these GT resources would be helpful”</li>
+                <li>“It may say somewhere is 50% full but there’s almost no where to sit”</li>
+                <li>“Not a seamless process while printing on campus”</li>
+              </ul>
+              <p class="research-panel__label">Became</p>
+              <p class="research-panel__became">Campus links, printers and universal search</p>
+            </div>
+            <div class="research-panel" data-theme="registration" hidden>
+              <p class="research-panel__label">Theme 4 of 7</p>
+              <h3 class="research-panel__title">Registration</h3>
+              <p class="research-panel__notes">9 notes from students</p>
+              <p class="research-panel__desc">Registration was a repeated source of frustration, from timing to missing classes.</p>
+              <p class="research-panel__label">What students said</p>
+              <ul class="research-panel__quotes">
+                <li>“Registration, TransLoc, and Navigate360 are all incredibly frustrating”</li>
+                <li>“Registration doesn’t have enough classes listed or doesn’t show classes accurately”</li>
+                <li>“Registration + unable to find time ticket easily”</li>
+              </ul>
+              <p class="research-panel__label">Became</p>
+              <p class="research-panel__became">Registration windows surfaced in Official Dates</p>
+            </div>
+            <div class="research-panel" data-theme="dining" hidden>
+              <p class="research-panel__label">Theme 5 of 7</p>
+              <h3 class="research-panel__title">Dining</h3>
+              <p class="research-panel__notes">5 notes from students</p>
+              <p class="research-panel__desc">Students couldn’t rely on menus or hours, and had no way to see what was being served at pop-ups or food trucks.</p>
+              <p class="research-panel__label">What students said</p>
+              <ul class="research-panel__quotes">
+                <li>“Dining menus and bus ETAs are never accurate”</li>
+                <li>“No way to find out who is serving food at the Pop Up or when food trucks come”</li>
+                <li>“Finding when dining is open/closed, knowing dates for break”</li>
+              </ul>
+              <p class="research-panel__label">Became</p>
+              <p class="research-panel__became">Menus by station and clear open or closed status</p>
+            </div>
+            <div class="research-panel" data-theme="events" hidden>
+              <p class="research-panel__label">Theme 6 of 7</p>
+              <h3 class="research-panel__title">Events</h3>
+              <p class="research-panel__notes">5 notes from students</p>
+              <p class="research-panel__desc">Events were hard to find in one place, and adding them to a calendar took too many steps.</p>
+              <p class="research-panel__label">What students said</p>
+              <ul class="research-panel__quotes">
+                <li>“A centralized place for all announcements”</li>
+                <li>“Pop up events not being broadcasted on their respective websites”</li>
+                <li>“Using calendar is tedious”</li>
+              </ul>
+              <p class="research-panel__label">Became</p>
+              <p class="research-panel__became">One feed for clubs and events, with add to calendar</p>
+            </div>
+            <div class="research-panel" data-theme="hours" hidden>
+              <p class="research-panel__label">Theme 7 of 7</p>
+              <h3 class="research-panel__title">Schedules and times</h3>
+              <p class="research-panel__notes">3 notes from students</p>
+              <p class="research-panel__desc">Students wanted one place to check when things are open or closed, from food to the CRC.</p>
+              <p class="research-panel__label">What students said</p>
+              <ul class="research-panel__quotes">
+                <li>“I want to have a place where I can find where everything opens and closes, like food places and the CRC”</li>
+                <li>“Hours of Operations for stores”</li>
+              </ul>
+              <p class="research-panel__label">Became</p>
+              <p class="research-panel__became">Hours shown wherever a place appears</p>
+            </div>
+          </div>
+          <ol class="ranked-list">
+            <li class="ranked-list__item" data-theme="transportation" tabindex="0">Transportation <span class="ranked-list__value">29%</span></li>
+            <li class="ranked-list__item" data-theme="news" tabindex="0">Official News and Dates <span class="ranked-list__value">20%</span></li>
+            <li class="ranked-list__item" data-theme="resources" tabindex="0">Campus Resources <span class="ranked-list__value">17%</span></li>
+            <li class="ranked-list__item" data-theme="registration" tabindex="0">Registration and Schedules <span class="ranked-list__value">14%</span></li>
+            <li class="ranked-list__item" data-theme="dining" tabindex="0">Dining <span class="ranked-list__value">8%</span></li>
+            <li class="ranked-list__item" data-theme="events" tabindex="0">Events <span class="ranked-list__value">8%</span></li>
+            <li class="ranked-list__item" data-theme="hours" tabindex="0">Campus Operating Hours <span class="ranked-list__value">5%</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Finding -->
+      <section class="section">
+        <span class="tag section__eyebrow">Finding</span>
+        <h2 class="section__title">Students can’t trust information since every app/ website has different information</h2>
+      </section>
+
+      <!-- Design decisions -->
+      <section class="section" id="decisions">
+        <h2 class="section__title">Design Decisions</h2>
+
+        <div class="section__body">
+
+          <!-- Problem 1 -->
+          <article class="problem">
+            <header class="problem__header">
+              <span class="tag">Problem 1</span>
+              <h3 class="problem__title">XX/XX Students Didn’t Trust Bus ETAs Or Menus Due To Outdated APIs</h3>
+            </header>
+
+            <div class="solution">
+              <div>
+                <span class="tag solution__tag">Solution 1.1</span>
+                <h4 class="solution__title">Predictive Idle time &amp; Capacity</h4>
+                <p class="solution__desc">We created our own model to predictively track API times</p>
+              </div>
+              <div class="media"></div>
+            </div>
+
+            <div class="solution">
+              <div>
+                <span class="tag solution__tag">Solution 1.2</span>
+                <h4 class="solution__title">Crowd sourcing menus</h4>
+                <p class="solution__desc">Users validate whether menus are correct</p>
+              </div>
+              <div class="media"></div>
+            </div>
+
+            <div class="callout">
+              <span class="tag tag--alert">Edge Case</span>
+              <p class="callout__title">Bad actor may flag too many menus incorrectly</p>
+              <p class="callout__desc">We allow users to only flag up to 5 menus (and notify them if they reach their limit)</p>
+              <div class="callout__body">include notification states or video of<br>someone flagging all menus and it’s ll red</div>
+            </div>
+
+            <div class="solution">
+              <div>
+                <span class="tag solution__tag">Solution 1.3</span>
+                <h4 class="solution__title">Suggesting walking for shorter walk times</h4>
+                <p class="solution__desc">Based on smarter calculated ETA time</p>
+              </div>
+              <div class="media"></div>
+            </div>
+          </article>
+
+          <!-- Problem 2 -->
+          <article class="problem">
+            <header class="problem__header">
+              <span class="tag">Problem 2</span>
+              <h3 class="problem__title">Existing Georgia Tech Websites Scale Badly On Mobile Devices</h3>
+            </header>
+
+            <div class="compare">
+              <div class="compare__item">
+                <span class="tag">Before</span>
+                <h4 class="compare__title">Room Reservations</h4>
+                <p class="compare__desc">We created our own model to predictively track API times</p>
+                <div class="media media--card"></div>
+              </div>
+              <div class="compare__item">
+                <span class="tag">After</span>
+                <h4 class="compare__title">Better formatting and easy modes</h4>
+                <p class="compare__desc">We created our own model to predictively track API times</p>
+                <div class="media media--card"></div>
+              </div>
+            </div>
+
+            <div class="compare">
+              <div class="compare__item">
+                <span class="tag">Before</span>
+                <h4 class="compare__title">Official Dates was just a list</h4>
+                <p class="compare__desc">We created our own model to predictively track API times</p>
+                <div class="media media--card"></div>
+              </div>
+              <div class="compare__item">
+                <span class="tag">After</span>
+                <h4 class="compare__title">Organized official dates with smart tabs</h4>
+                <p class="compare__desc">We created our own model to predictively track API times</p>
+                <div class="media media--card"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Problem 3 -->
+          <article class="problem">
+            <header class="problem__header">
+              <span class="tag">Problem 3</span>
+              <h3 class="problem__title">Too much information</h3>
+            </header>
+
+            <div class="solution">
+              <div>
+                <span class="tag solution__tag">Solution 3.1</span>
+                <h4 class="solution__title">Simplified information architecture to stem from Map</h4>
+                <div class="solution__desc">
+                  <p>Needs to be validated with testing; originated from noticing other students on campus navigating everything with maps</p>
+                  <ul><li>busy students prioritize time, distance</li></ul>
+                </div>
+              </div>
+              <div class="media"></div>
+            </div>
+
+            <div class="solution">
+              <div>
+                <span class="tag solution__tag">Solution 3.2</span>
+                <h4 class="solution__title">App wide semantic search</h4>
+                <p class="solution__desc">We created our own model to predictively track API times</p>
+              </div>
+              <div class="media"></div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Impact -->
+      <section class="section" id="impact">
+        <span class="tag section__eyebrow">Impact</span>
+        <div class="stat-row">
+          <div class="stat"><div class="stat__value">106</div><p class="stat__label">users signed up for beta</p></div>
+          <div class="stat"><div class="stat__value">10</div><p class="stat__label">features; 4 on the way</p></div>
+          <div class="stat"><div class="stat__value">780</div><p class="stat__label">screens handed off to devs</p></div>
+        </div>
+        <p class="status-line"><span class="tag tag--status">Beta launched</span> Official launch Spring 2027</p>
+      </section>
+
+      <!-- Learnings -->
+      <section class="section" id="reflection">
+        <span class="tag section__eyebrow">Learnings</span>
+        <div class="learning">
+          <h2 class="learning__title">Organization and communication is key in leading 8 junior designers</h2>
+          <ul class="learning__body learning__list">
+            <li>Lead by example: I owned screens myself so designers could reference. When deadlines got tight, I stepped in on Jr Designers’ features so the app would be shipped on schedule.</li>
+            <li>One product, Nine designers: I created the shared design system and ran critiques to ensure a consistent design language between features.</li>
+            <li>Partnering with engineering: I led the collaboration between Design and Eng (2 tech leads and 26 developers) to turn designs into a shippable app - considering eng constraints and tradeoffs.</li>
+          </ul>
+        </div>
+        <div class="learning">
+          <h2 class="learning__title">Speak about design decisions to developers</h2>
+          <p class="learning__body">Lead by example: I owned screens myself so designers could reference. When deadlines got tight, I stepped in on Jr Designers’ features so the app would be shipped on schedule.</p>
+        </div>
+        <div class="learning">
+          <h2 class="learning__title">Collaborate with legal, PMs, and official Georgia Tech orgs</h2>
+          <p class="learning__body">Lead by example: I owned screens myself so designers could reference. When deadlines got tight, I stepped in on Jr Designers’ features so the app would be shipped on schedule.</p>
+        </div>
+      </section>
+
+      <!-- My team -->
+      <section class="section">
+        <span class="tag section__eyebrow">My Team</span>
+        <div class="team-photos">
+          <div class="media"><img src="../assets/gatech/team-fall26.webp" loading="lazy" alt="The Georgia Tech App team making the GT hand sign on stage"></div>
+          <div class="media"><img src="../assets/gatech/presentation.webp" loading="lazy" alt="Presenting the app's research on stage"></div>
+          <div class="media"><img src="../assets/gatech/team-spring26.webp" loading="lazy" alt="The full team on stage under the GT App logo"></div>
+        </div>
+      </section>
+
+      <!-- What's next -->
+      <section class="section">
+        <span class="tag section__eyebrow">What’s Next</span>
+        <h2 class="section__title">AI Features, Calendar, Scheduling,<br>Refinement based on Beta Testing results</h2>
+      </section>
+
+      <!-- Other projects -->
+      <section class="section">
+        <span class="tag section__eyebrow">Other Projects</span>
+        <div class="card-grid">
+          <a class="project-card project-card--compact" href="#">
+            <div class="project-card__cover"><img src="../assets/chi/chi.hero.webp" alt="Chi, a wooden kimchi stool" loading="lazy"></div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Chi: A Kimchi Stool Created for Safety and Culture</h3>
+            </div>
+          </a>
+          <a class="project-card project-card--compact" href="#">
+            <div class="project-card__cover"><img src="../assets/jotdown/jotdown.mock.webp" alt="Jotdown smart notes" loading="lazy"></div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">AI-Powered Smart Notes with Semantic Search</h3>
+            </div>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Rebecca Kim<br>@2026 • All Rights Reserved</p>
+    <img class="site-footer__logo" src="../assets/images/star-logo.png" alt="" width="124" height="128">
+  </footer>
+
+  <script src="../js/toc.js"></script>
+  <script src="../js/footer.js"></script>
+  <script src="../js/cursor.js"></script>
+  <script src="../js/hover-image.js"></script>
+  <script src="../js/research.js"></script>
+  <script src="../js/carousel.js"></script>
+  <script src="../js/protect-images.js"></script>
+</body>
+</html>

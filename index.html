@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rebecca Kim | UX Designer &amp; Engineer</title>
+  <meta name="description" content="Rebecca Kim — product-minded UX designer making data-backed decisions.">
+  <link rel="icon" href="assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="page-home">
+
+  <nav class="site-nav site-nav--home" aria-label="Primary">
+    <a class="site-nav__brand" href="index.html">Rebecca Kim</a>
+    <div class="site-nav__links">
+      <a class="site-nav__link" href="index.html" aria-current="page">Work</a>
+      <a class="site-nav__link" href="about.html">About</a>
+    </div>
+  </nav>
+
+  <header class="intro container">
+    <h1 class="intro__name">Rebecca Kim</h1>
+    <p class="intro__bio">is a curious product designer focused on intentionality and craft</p>
+    <div class="intro__roles">
+      <dl class="intro__role">
+        <dt>Currently</dt>
+        <dd>ID @ Georgia Tech</dd>
+        <dd>VP of Design @ <a href="#">iOS Club</a></dd>
+      </dl>
+      <dl class="intro__role">
+        <dt>Previously</dt>
+        <dd>Google</dd>
+        <dd>Delta Air Lines</dd>
+      </dl>
+    </div>
+  </header>
+
+  <main class="project-list">
+    <a class="project-card" href="work/georgia-tech.html">
+      <div class="project-card__cover" style="--focus: center 35%">
+        <img src="assets/gatech/gatech.cover.webp" srcset="assets/gatech/gatech.cover-1200.webp 1200w, assets/gatech/gatech.cover.webp 2400w" sizes="(max-width: 720px) 100vw, 50vw" alt="Two phones showing the Georgia Tech app home and dining map">
+      </div>
+      <div class="project-card__body">
+        <h2 class="project-card__title">0→1 Official Georgia Tech App for 50K+</h2>
+        <p class="project-card__desc">Launching the official Georgia Tech App, combining five apps into one - navigating outdated APIs and leading 8 jr designers</p>
+      </div>
+    </a>
+
+    <a class="project-card" href="#">
+      <div class="project-card__cover">
+        <img src="assets/jotdown/jotdown.mock.webp" alt="Jotdown smart notes app on two phones" loading="lazy">
+      </div>
+      <div class="project-card__body">
+        <h2 class="project-card__title">Lead of Design for 0→1 Development</h2>
+        <p class="project-card__desc">AI-Powered Smart Notes with Semantic Search and Category Visualization</p>
+      </div>
+    </a>
+
+    <a class="project-card" href="#">
+      <div class="project-card__cover">
+        <img src="assets/chi/chi.hero.webp" alt="Chi, a wooden kimchi stool" loading="lazy">
+      </div>
+      <div class="project-card__body">
+        <h2 class="project-card__title">Chi</h2>
+        <p class="project-card__desc">A Kimchi Stool Created for Safety and Culture</p>
+      </div>
+    </a>
+  </main>
+
+  <footer class="site-footer">
+    <p>Rebecca Kim<br>@2026 • All Rights Reserved</p>
+    <img class="site-footer__logo" src="assets/images/star-logo.png" alt="" width="124" height="128">
+  </footer>
+
+  <script src="js/footer.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/star-walk.js"></script>
+  <script src="js/select-links.js"></script>
+  <script src="js/protect-images.js"></script>
+</body>
+</html>

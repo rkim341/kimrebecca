@@ -1,0 +1,60 @@
+/* =========================================================
+   BASE — reset, element defaults, typography utilities
+   ========================================================= */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%; scroll-padding-top: var(--space-40);
+  background: var(--bg-page);   /* no gray showing past the page edges */
+  overscroll-behavior-y: none;  /* no rubber-band pull past the top/bottom */
+}
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--lh-base);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img, video { display: block; max-width: 100%; height: auto; }
+/* Images can't be dragged out, selected or long-pressed to save (see js/protect-images.js) */
+img, video { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; }
+a { color: inherit; }
+
+/* Highlighted text */
+::selection { color: var(--color-pink-700); background: color-mix(in srgb, var(--color-pink-300) 13%, transparent); }
+
+/* ---------- Type styles: one class per step of the scale ---------- */
+.t-5xl  { font-size: var(--text-5xl);  line-height: var(--lh-5xl);  font-weight: var(--weight-medium); letter-spacing: var(--tracking-tight); }
+.t-4xl  { font-size: var(--text-4xl);  line-height: var(--lh-4xl);  font-weight: var(--weight-medium); letter-spacing: var(--tracking-tight); }
+.t-3xl  { font-size: var(--text-3xl);  line-height: var(--lh-3xl);  font-weight: var(--weight-medium); letter-spacing: var(--tracking-snug); }
+.t-2xl  { font-size: var(--text-2xl);  line-height: var(--lh-2xl);  font-weight: var(--weight-medium); letter-spacing: var(--tracking-snug); }
+.t-xl   { font-size: var(--text-xl);   line-height: var(--lh-xl);   font-weight: var(--weight-medium); letter-spacing: var(--tracking-snug); }
+.t-lg   { font-size: var(--text-lg);   line-height: var(--lh-lg);   font-weight: var(--weight-medium); }
+.t-md   { font-size: var(--text-md);   line-height: var(--lh-md); }
+.t-base { font-size: var(--text-base); line-height: var(--lh-base); }
+.t-sm   { font-size: var(--text-sm);   line-height: var(--lh-sm); }
+.t-xs   { font-size: var(--text-xs);   line-height: var(--lh-xs); }
+
+.t-secondary { color: var(--text-secondary); }
+.t-muted     { color: var(--text-muted); }
+
+/* ---------- Layout helpers ---------- */
+.container { width: 100%; max-width: var(--container-max); margin-inline: auto; padding-inline: var(--gutter); }
+.content   { width: 100%; max-width: var(--content-max); margin-inline: auto; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; border-radius: 2px; }
