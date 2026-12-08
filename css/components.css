@@ -332,7 +332,7 @@
 .toc__back:hover { color: var(--text-primary); }
 .toc__link { position: relative; color: var(--text-muted); text-decoration: none; }
 .toc__link:hover { color: var(--text-primary); }
-.toc__link[aria-current="true"] { color: var(--color-pink-300); } /* same pink as the cursor */
+.toc__link[aria-current="true"] { color: var(--color-pink-700); } /* same dark pink as highlighted text */
 /* One dot for the whole TOC (added by js/toc.js); it slides to the current link */
 .toc__dot {
   position: absolute; top: 0; left: calc(var(--space-12) - var(--space-8)); /* 8px left of the link text */
