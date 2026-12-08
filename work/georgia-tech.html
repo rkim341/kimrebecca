@@ -121,7 +121,11 @@
       <section class="section" id="demo">
         <span class="tag section__eyebrow">Demo</span>
         <h2 class="section__title">Fully functional app with working backend APIs &amp; Models</h2>
-        <div class="section__body media media--wide"></div>
+        <div class="section__body demo-frame">
+          <div class="demo-phone"><video class="demo-video" src="../assets/gatech/georgiatech.demo.web.mp4?v=2" width="1920" height="1080" autoplay muted loop playsinline aria-label="Screen recording of the Georgia Tech app"></video></div>
+          <!-- cuts the recording to the phone's outline, so its white backdrop is hidden (re-measure if the video is re-framed) -->
+          <svg width="0" height="0" aria-hidden="true" focusable="false"><clipPath id="demo-phone" clipPathUnits="objectBoundingBox"><rect x="0.37161" y="0.02917" width="0.25625" height="0.95556" rx="0.04688" ry="0.08333"/><rect x="0.36849" y="0.19444" width="0.00547" height="0.03611" rx="0.00156" ry="0.00278"/><rect x="0.36849" y="0.26019" width="0.00547" height="0.06667" rx="0.00156" ry="0.00278"/><rect x="0.36849" y="0.34352" width="0.00547" height="0.06667" rx="0.00156" ry="0.00278"/><rect x="0.62552" y="0.30278" width="0.00651" height="0.10648" rx="0.00156" ry="0.00278"/></clipPath></svg>
+        </div>
       </section>
 
       <!-- Research -->
@@ -133,101 +137,87 @@
             <img src="../assets/gatech/affinitymap.webp" loading="lazy" alt="Affinity map of survey responses grouped into themes">
             <!-- what each theme was about: shown in place of the image while its row is hovered (js/research.js) -->
             <div class="research-panel" data-theme="transportation" hidden>
-              <p class="research-panel__label">Theme 1 of 7</p>
-              <h3 class="research-panel__title">Transportation</h3>
-              <p class="research-panel__notes">19 notes from students</p>
-              <p class="research-panel__desc">The largest cluster. Students struggled to read bus routes and times, and didn’t trust arrival estimates or service status.</p>
-              <p class="research-panel__label">What students said</p>
+              <div class="research-panel__head"><h3 class="research-panel__title">Transportation</h3><span class="tag research-panel__notes">19 Notes</span></div>
+              <p class="research-panel__desc">Students struggled to read bus routes and times, and didn’t trust arrival estimates or service status.</p>
+              <p class="research-panel__label">Students’ frustrations</p>
               <ul class="research-panel__quotes">
                 <li>“Not being able to tell which way bus is going on TransLoc app”</li>
                 <li>“Can you make it so we can favorite bus routes please”</li>
                 <li>“The bus schedules are inaccurate. Sometimes the buses are listed as in service but won’t stop to pick up students.”</li>
               </ul>
-              <p class="research-panel__label">Became</p>
+              <p class="research-panel__label">Became features</p>
               <p class="research-panel__became">Live ETAs, bus capacity and favorite routes</p>
             </div>
             <div class="research-panel" data-theme="news" hidden>
-              <p class="research-panel__label">Theme 2 of 7</p>
-              <h3 class="research-panel__title">Official news and dates</h3>
-              <p class="research-panel__notes">13 notes from students</p>
+              <div class="research-panel__head"><h3 class="research-panel__title">Official news and dates</h3><span class="tag research-panel__notes">13 Notes</span></div>
               <p class="research-panel__desc">Key dates and announcements were scattered across email, apps and web pages, and students didn’t trust what they found.</p>
-              <p class="research-panel__label">What students said</p>
+              <p class="research-panel__label">Students’ frustrations</p>
               <ul class="research-panel__quotes">
                 <li>“A lot of webpages are really outdated”</li>
                 <li>“Different apps for almost everything on tech: buses, food, canvas, buzzport, etc.”</li>
                 <li>“Easily accessing the academic calendar”</li>
               </ul>
-              <p class="research-panel__label">Became</p>
-              <p class="research-panel__became">Filterable official dates and news</p>
+              <p class="research-panel__label">Became features</p>
+              <p class="research-panel__became">Official dates, news, and events</p>
             </div>
             <div class="research-panel" data-theme="resources" hidden>
-              <p class="research-panel__label">Theme 3 of 7</p>
-              <h3 class="research-panel__title">Campus resources</h3>
-              <p class="research-panel__notes">11 notes from students</p>
+              <div class="research-panel__head"><h3 class="research-panel__title">Campus resources</h3><span class="tag research-panel__notes">11 Notes</span></div>
               <p class="research-panel__desc">Services like printing, appointments, study spots and graduate information were hard to find or inconsistent.</p>
-              <p class="research-panel__label">What students said</p>
+              <p class="research-panel__label">Students’ frustrations</p>
               <ul class="research-panel__quotes">
                 <li>“A search function on an app containing these GT resources would be helpful”</li>
                 <li>“It may say somewhere is 50% full but there’s almost no where to sit”</li>
                 <li>“Not a seamless process while printing on campus”</li>
               </ul>
-              <p class="research-panel__label">Became</p>
-              <p class="research-panel__became">Campus links, printers and universal search</p>
+              <p class="research-panel__label">Became features</p>
+              <p class="research-panel__became">Campus links, printer locations, and universal semantic search</p>
             </div>
             <div class="research-panel" data-theme="registration" hidden>
-              <p class="research-panel__label">Theme 4 of 7</p>
-              <h3 class="research-panel__title">Registration</h3>
-              <p class="research-panel__notes">9 notes from students</p>
+              <div class="research-panel__head"><h3 class="research-panel__title">Registration</h3><span class="tag research-panel__notes">9 Notes</span></div>
               <p class="research-panel__desc">Registration was a repeated source of frustration, from timing to missing classes.</p>
-              <p class="research-panel__label">What students said</p>
+              <p class="research-panel__label">Students’ frustrations</p>
               <ul class="research-panel__quotes">
                 <li>“Registration, TransLoc, and Navigate360 are all incredibly frustrating”</li>
                 <li>“Registration doesn’t have enough classes listed or doesn’t show classes accurately”</li>
                 <li>“Registration + unable to find time ticket easily”</li>
               </ul>
-              <p class="research-panel__label">Became</p>
-              <p class="research-panel__became">Registration windows surfaced in Official Dates</p>
+              <p class="research-panel__label">Became features</p>
+              <p class="research-panel__became">Course previews and registration planning</p>
             </div>
             <div class="research-panel" data-theme="dining" hidden>
-              <p class="research-panel__label">Theme 5 of 7</p>
-              <h3 class="research-panel__title">Dining</h3>
-              <p class="research-panel__notes">5 notes from students</p>
+              <div class="research-panel__head"><h3 class="research-panel__title">Dining</h3><span class="tag research-panel__notes">5 Notes</span></div>
               <p class="research-panel__desc">Students couldn’t rely on menus or hours, and had no way to see what was being served at pop-ups or food trucks.</p>
-              <p class="research-panel__label">What students said</p>
+              <p class="research-panel__label">Students’ frustrations</p>
               <ul class="research-panel__quotes">
                 <li>“Dining menus and bus ETAs are never accurate”</li>
                 <li>“No way to find out who is serving food at the Pop Up or when food trucks come”</li>
                 <li>“Finding when dining is open/closed, knowing dates for break”</li>
               </ul>
-              <p class="research-panel__label">Became</p>
-              <p class="research-panel__became">Menus by station and clear open or closed status</p>
+              <p class="research-panel__label">Became features</p>
+              <p class="research-panel__became">Menus for dining halls and dining sorted by distance</p>
             </div>
             <div class="research-panel" data-theme="events" hidden>
-              <p class="research-panel__label">Theme 6 of 7</p>
-              <h3 class="research-panel__title">Events</h3>
-              <p class="research-panel__notes">5 notes from students</p>
+              <div class="research-panel__head"><h3 class="research-panel__title">Events</h3><span class="tag research-panel__notes">5 Notes</span></div>
               <p class="research-panel__desc">Events were hard to find in one place, and adding them to a calendar took too many steps.</p>
-              <p class="research-panel__label">What students said</p>
+              <p class="research-panel__label">Students’ frustrations</p>
               <ul class="research-panel__quotes">
                 <li>“A centralized place for all announcements”</li>
                 <li>“Pop up events not being broadcasted on their respective websites”</li>
                 <li>“Using calendar is tedious”</li>
               </ul>
-              <p class="research-panel__label">Became</p>
-              <p class="research-panel__became">One feed for clubs and events, with add to calendar</p>
+              <p class="research-panel__label">Became features</p>
+              <p class="research-panel__became">Clubs, events, and notifications</p>
             </div>
             <div class="research-panel" data-theme="hours" hidden>
-              <p class="research-panel__label">Theme 7 of 7</p>
-              <h3 class="research-panel__title">Schedules and times</h3>
-              <p class="research-panel__notes">3 notes from students</p>
+              <div class="research-panel__head"><h3 class="research-panel__title">Schedules and times</h3><span class="tag research-panel__notes">3 Notes</span></div>
               <p class="research-panel__desc">Students wanted one place to check when things are open or closed, from food to the CRC.</p>
-              <p class="research-panel__label">What students said</p>
+              <p class="research-panel__label">Students’ frustrations</p>
               <ul class="research-panel__quotes">
                 <li>“I want to have a place where I can find where everything opens and closes, like food places and the CRC”</li>
                 <li>“Hours of Operations for stores”</li>
               </ul>
-              <p class="research-panel__label">Became</p>
-              <p class="research-panel__became">Hours shown wherever a place appears</p>
+              <p class="research-panel__label">Became features</p>
+              <p class="research-panel__became">Operating times for all dining and buildings</p>
             </div>
           </div>
           <ol class="ranked-list">
